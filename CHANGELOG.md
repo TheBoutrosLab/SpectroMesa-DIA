@@ -4,6 +4,12 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 
 ## [Unreleased]
 
+### Added
+
+- Update convert-MSData to [v1.2.1](https://github.com/TheBoutrosLab/pipeline-convert-MSData/releases/tag/v1.2.1) for MSBooster-compatible spectrum IDs and MSFragger-compatible mzML indexes in the demultiplexed OpenSWATH test ([#22](https://github.com/TheBoutrosLab/pipeline-convert-MSData/issues/22), [#25](https://github.com/TheBoutrosLab/pipeline-convert-MSData/issues/25)).
+- Update quantitate-ProteomicDIA to [v2.0.2](https://github.com/TheBoutrosLab/pipeline-quantitate-ProteomicDIA/releases/tag/v2.0.2) for OpenSWATH quantitation with cohort QC and fractionated DIA-NN aggregation with blank protein names ([#27](https://github.com/TheBoutrosLab/pipeline-quantitate-ProteomicDIA/issues/27)). Align the OpenSWATH stripped-peptide matrix and fraction coverage filenames, precursor-count header, and acquisition filenames with DIA-NN ([#30](https://github.com/TheBoutrosLab/pipeline-quantitate-ProteomicDIA/issues/30)). Preserve the input fraction ID through library generation and quantitation for single-fraction OpenSWATH runs. DIA-NN remains the default.
+- Update qc-ProteomicDIA to `fc9afcc` and ProteoVault to [v0.2.7](https://github.com/TheBoutrosLab/package-ProteoVault/releases/tag/v0.2.7) for fraction-aware OpenSWATH QC and DuckDB import ([QC #26](https://github.com/TheBoutrosLab/pipeline-qc-ProteomicDIA/issues/26), [ProteoVault #28](https://github.com/TheBoutrosLab/package-ProteoVault/issues/28)).
+
 ## [1.6.4] - 2026-11-21
 
 ### Added

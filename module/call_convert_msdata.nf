@@ -8,6 +8,8 @@ process call_convert_msdata {
         tuple val(records), path('convert-MSData-*'), emit: result
 
     script:
+        // Initialize the child template's runtime flags before the local override disables containers.
+        def childProfile = params.child_profile == 'local' ? 'standard,local' : params.child_profile
         """
         set -euo pipefail
         NXF_WORK=\$(pwd)/child-work nextflow run \
@@ -15,7 +17,7 @@ process call_convert_msdata {
             -c ${projectDir}/external/convert-MSData/config/template_pwiz.config \
             -c ${resourceConfig} \
             -c ${projectDir}/config/convert_runtime.config \
-            -profile ${params.child_profile} \
+            -profile ${childProfile} \
             -params-file ${configJson} \
             --input_csv \$(realpath ${inputCsv}) \
             --output_dir \$(pwd)

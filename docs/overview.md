@@ -6,9 +6,9 @@ The pipeline uses **Nextflow** to orchestrate individual tools and analysis step
 
 ## Workflow
 
-![SpectroMesa-DIA workflow from file conversion or Bruker reconstruction through search, validation, spectral library generation, DIA-NN, quality control, and ProteoVault](pipeline-flow.svg)
+![SpectroMesa-DIA workflow from file conversion or Bruker reconstruction through search, validation, spectral library generation, DIA quantitation, quality control, and ProteoVault](pipeline-flow.svg)
 
-*MS data files pass through conversion, while Bruker `.d` acquisitions pass through MS/MS reconstruction. Both routes feed search, validation, and library generation. DIA-NN quantifies converted mzML files or the original Bruker acquisitions using the resulting library. QC follows quantitation, with optional ProteoVault database assembly afterward.*
+*MS data files pass through conversion, while Bruker `.d` acquisitions pass through MS/MS reconstruction. Both routes feed search, validation, and library generation. DIA-NN or OpenSWATH quantifies acquisitions using the resulting library. QC follows quantitation, with optional ProteoVault database assembly afterward.*
 
 ## Major components
 
@@ -26,22 +26,26 @@ For file inputs, **ProteoWizard msconvert** produces mzML for downstream analysi
 
 ### Spectral library generation
 
-**EasyPQP** combines the identified peptides with their observed spectra to build a cohort spectral library for DIA-NN. It uses the accepted PSM and peptide reports from validation, preserving the selected protein assignments. For fractionated cohorts, the workflow builds libraries by fraction and combines them while retaining fraction information.
+**EasyPQP** combines the identified peptides with their observed spectra to build a cohort spectral library for the selected quantitation method. It uses the accepted PSM and peptide reports from validation, preserving the selected protein assignments. For fractionated cohorts, the workflow builds libraries by fraction and combines them while retaining fraction information.
 
 ### DIA quantitation
 
-!!! important "Upstream protein groups are retained"
-    **DIA-NN** is used for quantitation only, with its protein inference disabled by default. It quantifies peptides and proteins using the generated spectral library while retaining the protein groups assigned upstream by **ProteinProphet**, **Fido**, or **EPIFANY**.
+SpectroMesa-DIA supports two quantitation workflows, **DIA-NN** (default) and **OpenSWATH** from OpenMS. Both use the EasyPQP spectral library and support fractionated experiments.
+
+!!! important "Protein grouping during quantitation"
+    Both workflows use the protein groups assigned during validation. DIA-NN disables its own protein inference by default. OpenSWATH uses PyProphet to estimate confidence in the existing groups while preserving their membership.
 
 DIA-NN receives converted mzML files for the file-input route and the original `.d` acquisitions for the Bruker route; fractionated analyses run quantitation by fraction and aggregate the results into sample-level reports and abundance matrices. [12](#ref-12)
 
+OpenSWATH extracts chromatograms against the library, scores peak groups with PyProphet, and uses TRIC to align features across samples within each fraction. See [DIA quantitation](pipelines/quantitation.md) for acquisition requirements and configuration.
+
 ### Quality control
 
-The DIA QC pipeline uses **pyOpenMS** and dedicated summary scripts to examine acquisition data, search and validation results, protein inference, the spectral library, and DIA-NN quantitation. Cohort QC tables and interactive MS1 plots help inspect signal quality and variation across samples and fractions; Bruker acquisition QC uses the original `.d` data. [2](#ref-2)
+The DIA QC pipeline uses **pyOpenMS** and dedicated summary scripts to examine acquisition data, search and validation results, protein inference, the spectral library, and quantitation from the selected method. Cohort QC tables and interactive MS1 plots help inspect signal quality and variation across samples and fractions; Bruker acquisition QC uses the original `.d` data. [2](#ref-2)
 
 ### Results database
 
-**[ProteoVault](https://github.com/TheBoutrosLab/package-ProteoVault)** optionally combines the DIA-NN report, protein sequence database, and cohort QC results into a validated **DuckDB** database. This provides a common entry point for querying the cohort alongside the published library and quantitative outputs. Database assembly is currently available for the ProteinProphet, Fido, and EPIFANY routes. The generated DuckDB database can be imported and analyzed in R using [ProteoVaultR](https://github.com/TheBoutrosLab/package-ProteoVaultR).
+**[ProteoVault](https://github.com/TheBoutrosLab/package-ProteoVault)** optionally combines the DIA-NN or OpenSWATH report, protein sequence database, and cohort QC results into a validated **DuckDB** database. This provides a common entry point for querying the cohort alongside the published library and quantitative outputs. Database assembly is currently available for both quantitation methods with ProteinProphet, Fido, or EPIFANY. The generated DuckDB database can be imported and analyzed in R using [ProteoVaultR](https://github.com/TheBoutrosLab/package-ProteoVaultR).
 
 ## References
 

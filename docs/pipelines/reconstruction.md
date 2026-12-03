@@ -7,7 +7,7 @@ For **Bruker diaPASEF `.d` acquisitions**, diaTracer reconstructs precursor-asso
 1. Copy each `.d` acquisition into its task directory so reconstruction can write its working files without changing the source data.
 2. Run diaTracer once per acquisition, linking precursor and fragment features by retention time, ion mobility, and signal correlation.
 3. Publish the reconstructed mzML and its SHA-512 checksum.
-4. Send the reconstructed spectra to [database search](search.md), while retaining the original `.d` acquisitions for [DIA-NN quantitation](quantitation.md) and acquisition QC.
+4. Send the reconstructed spectra to [database search](search.md), while retaining the original `.d` acquisitions for [quantitation](quantitation.md) and acquisition QC.
 
 ## Inputs and outputs
 

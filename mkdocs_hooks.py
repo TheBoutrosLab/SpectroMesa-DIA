@@ -7,7 +7,7 @@ from mkdocs.structure.files import File
 
 
 PIPELINE_DIAGRAMS = {
-    "conversion": "convert-MSData/img/flow-diagram.drawio.svg",
+    "conversion": "convert-MSData/img/flow-diagram.svg",
     "search": "search-ProteomicDIA/img/flow-diagram.svg",
     "validation": "validate-ProteomicPSM/img/flow-diagram.drawio.svg",
     "library": "generate-ProteomicSpectralLibrary/docs/pipeline-flow.svg",

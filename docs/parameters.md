@@ -9,7 +9,7 @@ Use this page to find a setting and see where it belongs in your run configurati
 | [search-ProteomicDIA](pipelines/search.md) | Identify candidate peptide-spectrum matches |
 | [validate-ProteomicPSM](pipelines/validation.md) | Estimate identification confidence and assign protein groups |
 | [generate-ProteomicSpectralLibrary](pipelines/library.md) | Prepare the library for quantitation |
-| [quantitate-ProteomicDIA](pipelines/quantitation.md) | Measure peptides and proteins with DIA-NN |
+| [quantitate-ProteomicDIA](pipelines/quantitation.md) | Measure peptides and proteins with DIA-NN or OpenSWATH |
 | [qc-ProteomicDIA](pipelines/qc.md) | Summarize acquisitions and analysis results |
 | [ProteoVault](pipelines/proteovault.md) | Package the results as a ProteoVault DuckDB database |
 
@@ -96,4 +96,4 @@ Keep the same persistent work directory when resuming an analysis. The [running 
 
 ## Results database
 
-`run_proteovault` is already `true`. The [results database reference](pipelines/proteovault.md#parameter-reference) lists this switch and the ProteoVault version and container settings. You do not need a separate input list for database creation.
+`run_proteovault` is already `true`. The [results database reference](pipelines/proteovault.md#parameter-reference) lists this switch and the ProteoVault version and container settings. ProtLoom runs skip database creation.
