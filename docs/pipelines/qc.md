@@ -11,9 +11,11 @@ The QC pipeline brings together acquisition, identification, protein-grouping, l
 1. Extract acquisition metrics from mzML files or the original Bruker `.d` directories.
 2. Summarize unfiltered search results, filtered identifications, and available MSBooster feature files.
 3. Summarize the selected protein groups and the evidence exported for library generation.
-4. Summarize the DIA-NN report and produce metric tables and Plotly MS1 peak maps.
+4. Summarize the selected DIA-NN or OpenSWATH report and produce metric tables and Plotly MS1 peak maps.
 
 This step reports what happened during the analysis; it does not change identification thresholds or quantitation results. Sample-level quantitation summaries and acquisition-level summaries describe different units when samples have multiple fractions.
+
+OpenSWATH precursor counts and quantity distributions are reported per sample and fraction. Protein-group metrics count each group once per sample. DIA-NN metrics remain sample-level. The QC table records the engine in `source_process`.
 
 ## Inputs and outputs
 
@@ -48,14 +50,15 @@ These defaults record the software environment. When replacing an image, check i
 | `protein_groups` | Path | Protein groups from validation | Cohort idXML for ProteinProphet or EPIFANY, or the Fido groups JSON. |
 | `library_tsv` | Path | Generated EasyPQP TSV | EasyPQP library TSV |
 | `export_summary_tsv` | Path | Validation export summary | Validation EasyPQP export summary TSV |
-| `diann_report` | Path | Final DIA-NN report | Final aggregated DIA-NN report TSV |
+| `quantitation_method` | Text | From quantitation | Identifies DIA-NN or OpenSWATH in the published metrics. |
+| `quantitation_report` | Path | Final quantitation report | Cohort TSV published by the selected engine. |
 | `output_dir` | Path | Assigned within the analysis output | Destination for this step. Set the shared output_dir for the complete analysis. |
 
 ### Computing and temporary files
 
 The [shared parameter reference](../parameters.md#computing-and-temporary-files) describes CPU, memory, work-directory, and container-cache settings. This pipeline declares: `work_dir`, `base_resource_update`, `max_cpus`, `max_memory`, `min_cpus`, `min_memory`, `resource_allocation_profile_tag`, `ucla_cds`.
 
-The tables were checked against the [individual pipeline configuration](https://github.com/TheBoutrosLab/pipeline-qc-ProteomicDIA/tree/1ade9cc46fd2af862fa91eeb823e8734c9335a77/config) and the SpectroMesa-DIA settings that select this workflow.
+The tables were checked against the [individual pipeline configuration](https://github.com/TheBoutrosLab/pipeline-qc-ProteomicDIA/tree/fc9afcc1af31c877cd37059786823d4e0c6e6b00/config) and the SpectroMesa-DIA settings that select this workflow.
 
 ## Related steps
 

@@ -2,7 +2,7 @@
 
 <img src="docs/logo_large.png" alt="SpectroMesa-DIA logo" width="600">
 
-SpectroMesa-DIA is a Nextflow pipeline for analyzing unfractionated and fractionated DIA proteomics experiments, including Bruker diaPASEF data.
+SpectroMesa-DIA is a Nextflow pipeline for analyzing unfractionated and fractionated DIA proteomics experiments, with DIA-NN or OpenSWATH quantitation. It also supports Bruker diaPASEF acquisitions.
 
 Start with the [overview](docs/overview.md) and [installation guide](docs/installation.md).
 

@@ -111,7 +111,8 @@ def buildQcInputScript(def records, def rawRecords, def searchDir, def validatio
 
     def library = "${libraryDir}/${dataset}/output/EasyPQP/${dataset}_library.tsv"
     def summary = "${validationOutput}/${dataset}-easypqp_export_summary.tsv"
-    def report = "${quantDir}/${dataset}/output/DIA-NN/${dataset}-report.tsv"
+    def method = settings.quantitate_ProteomicDIA.quantitation_method
+    def report = "${quantDir}/${dataset}/output/${method}/${dataset}-report.tsv"
 
     """
         set -euo pipefail
@@ -124,10 +125,10 @@ def buildQcInputScript(def records, def rawRecords, def searchDir, def validatio
         ${sampleCommands}
         test -f '${library}' || { echo 'Missing EasyPQP library: ${library}' >&2; exit 1; }
         test -f '${summary}' || { echo 'Missing EasyPQP export summary: ${summary}' >&2; exit 1; }
-        test -f '${report}' || { echo 'Missing DIA-NN report: ${report}' >&2; exit 1; }
+        test -f '${report}' || { echo 'Missing ${method} report: ${report}' >&2; exit 1; }
         ln -s "\$(realpath '${library}')" qc-library.tsv
         ln -s "\$(realpath '${summary}')" qc-export-summary.tsv
-        ln -s "\$(realpath '${report}')" qc-diann-report.tsv
+        ln -s "\$(realpath '${report}')" qc-quantitation-report.tsv
     """
 }
 
@@ -145,7 +146,7 @@ process create_qc_inputs {
         tuple path('qc-mzml.csv'), path('qc-search-idxml.csv'),
             path('qc-filtered-idxml.csv'), path('qc-psm-features.csv'), path('qc-protein-groups.input'),
             path('qc-library.tsv'), path('qc-export-summary.tsv'),
-            path('qc-diann-report.tsv'), emit: input
+            path('qc-quantitation-report.tsv'), emit: input
 
     script:
         buildQcInputScript(records, rawRecords, searchDir, validationDir, libraryDir, quantDir, params)

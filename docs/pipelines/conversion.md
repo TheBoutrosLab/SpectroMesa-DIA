@@ -13,7 +13,9 @@ Raw acquisition files are prepared as mzML for database searching and quantitati
 3. Optionally apply OpenMS PeakPickerHiRes and an indexing pass. Both are disabled by default in SpectroMesa-DIA.
 4. Pass the resulting mzML files to [database search](search.md) and [quantitation](quantitation.md).
 
-Existing mzML input bypasses conversion in SpectroMesa-DIA. The format options available in the standalone converter do not change the requirement for mzML in this analysis.
+For the demultiplexing filter to use with staggered windows, see [OpenSWATH input requirements](quantitation.md#openswath-workflow).
+
+When ProteoWizard demultiplexes data during conversion, convert-MSData automatically normalizes spectrum IDs for MSBooster. For acquisitions supplied as already-demultiplexed mzML, set `params.convert_MSData.normalize_demux_ids = true` to normalize the IDs directly without another conversion or peak-picking pass. The output keeps its usual filename and records each changed ID in the spectrum metadata.
 
 ## Inputs and outputs
 
@@ -35,6 +37,7 @@ Use the `convert_MSData` block inside `params` in your run configuration. Values
 | `peak_picking_vendor` | Boolean | true | Whether to use vendor peak picking. |
 | `peak_picking_openms` | Boolean | false | Whether to run `PeakPickerHiRes` from OpenMS. |
 | `pwiz_extra_args` | Text | --64 | Extra arguments to be passed to `MSConvert` (*e.g.* '--zlib', '--zlib --64 --inten64'). |
+| `normalize_demux_ids` | Boolean | false | Normalize IDs directly in existing mzML. All input files on the conversion route must be mzML when enabled. |
 | `run_index` | Boolean | false | Whether to run the indexing step for the output file using OpenMS' `FileConverter` command to clean up and update file version. |
 | `output_format` | Text | mzML | Output mass-spectrometry data format. Choices: `mzML`, `mzXML`, `mgf`, `mz5`, `ms1`, `cms1`, `ms2`, `cms2`, `cachedMzML`, `featureXML`, `consensusXML`, `edta`, `mzData`, `dta2d`, `csv`, `sqmass`. |
 
@@ -48,6 +51,8 @@ These defaults record the software environment. When replacing an image, check i
 | `docker_image_pwiz` | Text | chambm/pwiz-skyline-i-agree-to-the-vendor-licenses:3.0.21258-ae984af | Container image used for pwiz. Change only when using a compatible replacement image. |
 | `openms_version` | Text | 3.5.0 | Version tag used for this tool’s output naming and default container selection. |
 | `docker_image_openms` | Text | ghcr.io/theboutroslab/openms-thirdparty:3.5.0 | Container image used for openms. Change only when using a compatible replacement image. |
+| `pyopenms_version` | Text | 3.5.0 | Version used for the default normalization image. |
+| `docker_image_pyopenms` | Text | ghcr.io/theboutroslab/pyopenms:3.5.0 | Container used for mzML normalization. |
 
 ### Automatically supplied settings
 
@@ -60,7 +65,7 @@ These defaults record the software environment. When replacing an image, check i
 
 The [shared parameter reference](../parameters.md#computing-and-temporary-files) describes CPU, memory, work-directory, and container-cache settings. This pipeline declares: `ucla_cds`, `work_dir`, `apptainer_library`, `apptainer_cache`, `singularity_library`, `singularity_cache`, `base_resource_update`, `max_cpus`, `max_memory`, `min_cpus`, `min_memory`, `resource_allocation_profile_tag`.
 
-The tables were checked against the [individual pipeline configuration](https://github.com/TheBoutrosLab/pipeline-convert-MSData/tree/1834209b42f79e849eed02904a18f0250664f5ef/config) and the SpectroMesa-DIA settings that select this workflow.
+The tables were checked against the [individual pipeline configuration](https://github.com/TheBoutrosLab/pipeline-convert-MSData/tree/v1.2.1/config) and the SpectroMesa-DIA settings that select this workflow.
 
 ## Related steps
 

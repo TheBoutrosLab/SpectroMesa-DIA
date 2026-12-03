@@ -1,6 +1,6 @@
 # Spectral library generation
 
-**EasyPQP** combines validated identification evidence and measured spectra into the library used by DIA-NN for quantitation. Protein labels come from the upstream grouping method.
+**EasyPQP** combines validated identification evidence and measured spectra into the library used by DIA-NN or OpenSWATH for quantitation. Protein labels come from the upstream grouping method.
 
 ![Spectral library generation workflow](flowcharts/library.svg)
 
@@ -11,7 +11,7 @@
 1. Match each sample’s validated idXML to its mzML acquisitions. For samples with multiple fractions, OpenMS IDRipper separates the identification records by source acquisition.
 2. Prepare an EasyPQP-compatible idXML using Percolator posterior error probabilities, then extract the corresponding PSM and fragment-peak information.
 3. Build the library using the accepted PSM and peptide reports from validation. These reports determine the accepted evidence and protein labels.
-4. For fractionated experiments, build a library for each `fraction_id` across samples, label its rows by fraction, and combine the fraction libraries into one TSV for [quantitation](quantitation.md).
+4. For fractionated experiments, build a library for each `fraction_id` across samples, label its rows by fraction, and combine the fraction libraries into one TSV for [quantitation](quantitation.md). OpenSWATH also retains the input fraction ID in single-fraction libraries so its report matches the QC acquisition manifest.
 
 ## Inputs and outputs
 
@@ -51,7 +51,7 @@ These defaults record the software environment. When replacing an image, check i
 | `dataset_id` | Text | Shared dataset_id | Analysis name used to organize and name outputs. |
 | `mzml_csv` | Path | Generated mzML manifest | CSV with sample_name,fraction_id,mzML columns; one raw fraction per row |
 | `idxml_csv` | Path | Generated validation-result manifest | CSV with sample_name,idXML columns; one merged identification file per sample |
-| `fractionated` | Boolean | Detected from the acquisition manifest | Handle multiple fractions. SpectroMesa-DIA sets this from the fraction identifiers in your input CSV. |
+| `fractionated` | Boolean | Set automatically | Group spectra by the input fraction ID for multi-fraction cohorts and for every OpenSWATH run. |
 | `idxml_score_type` | Text | Posterior Error Probability | Read this primary score from validated idXML files. SpectroMesa-DIA selects Percolator posterior error probabilities automatically. |
 | `psm_tsv` | Path | Accepted PSM report from validation | Cohort-level EasyPQP psm.tsv report |
 | `peptide_tsv` | Path | Peptide and protein-group report from validation | Cohort-level EasyPQP peptide.tsv report |

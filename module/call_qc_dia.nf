@@ -3,7 +3,7 @@ process call_qc_dia {
 
     input:
         tuple path(mzmlCsv), path(searchCsv), path(filteredCsv), path(featuresCsv), path(proteinGroups),
-            path(libraryTsv), path(exportSummary), path(diannReport),
+            path(libraryTsv), path(exportSummary), path(quantitationReport),
             path(configJson), path(resourceConfig)
 
     output:
@@ -26,7 +26,7 @@ process call_qc_dia {
             --protein_groups \$(realpath ${proteinGroups}) \\
             --library_tsv \$(realpath ${libraryTsv}) \\
             --export_summary_tsv \$(realpath ${exportSummary}) \\
-            --diann_report \$(realpath ${diannReport}) \\
+            --quantitation_report \$(realpath ${quantitationReport}) \\
             --dataset_id ${params.dataset_id} \\
             --output_dir \$(pwd)
         """

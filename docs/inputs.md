@@ -43,7 +43,7 @@ sample_02,1,human,/data/sample_02_fraction_1.mzML
 sample_02,2,human,/data/sample_02_fraction_2.mzML
 ```
 
-Each sample/fraction pair must be unique. The pipeline detects fractionation when the table contains more than one distinct fraction identifier. It uses these assignments during analysis and combines the fraction-level quantitative results into sample-level outputs. Give biological and technical replicates different sample names; fraction identifiers should describe fractions of the same sample.
+Each sample/fraction pair must be unique, and every sample must have the same set of fraction IDs for quantitation. The pipeline detects fractionation when the table contains more than one distinct fraction identifier. It uses these assignments during analysis and combines the fraction-level quantitative results into sample-level outputs. Give biological and technical replicates different sample names; fraction identifiers should describe fractions of the same sample.
 
 ### Acquisition paths and filenames
 
@@ -77,7 +77,7 @@ sample_01,1,human,/data/sample_01.d
 sample_02,1,human,/data/sample_02.d
 ```
 
-The pipeline reconstructs spectra for identification and library generation, while DIA-NN uses the original `.d` acquisitions for quantitation. Keep those directories available throughout the analysis.
+The pipeline reconstructs spectra for identification and library generation, while DIA-NN uses the original `.d` acquisitions for quantitation. For OpenSWATH, select the official OpenMS tools image to read the same directories directly. See the [Bruker diaPASEF configuration](pipelines/quantitation.md#bruker-diapasef-input).
 
 ## Protein sequence database
 

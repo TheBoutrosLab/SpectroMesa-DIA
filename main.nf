@@ -56,6 +56,10 @@ def readAcquisitionCsv(String inputCsv) {
             if (!raw) error "Missing acquisition path for ${sample}"
             def acquisition = file(raw.startsWith('/') ? raw : "${csv.parent}/${raw}")
             def isBruker = acquisition.isDirectory() && acquisition.name.toLowerCase().endsWith('.d')
+            if (isBruker && params.quantitate_ProteomicDIA.quantitation_method == 'OpenSWATH' &&
+                !params.quantitate_ProteomicDIA.get('openswath_supports_bruker')) {
+                error 'OpenSWATH requires mzML with its default OpenMS image. For original Bruker .d input, configure an OpenTIMS-enabled docker_image_openms and set openswath_supports_bruker = true.'
+            }
             def isFile = acquisition.isFile()
             if (!isBruker && !isFile) {
                 error "Input for ${sample} must be an MS data file or Bruker .d directory: ${acquisition}"
@@ -190,7 +194,10 @@ workflow {
     create_library_csv(call_validate_psm.out.result)
     libraryInput = create_library_csv.out.input.combine(libraryConfig)
         .map { records, idxmlCsv, mzmlCsv, psmTsv, peptideTsv, config, resources ->
-            [records, idxmlCsv, mzmlCsv, psmTsv, peptideTsv, config, resources]
+            // OpenSWATH reports the fraction ID even for a single fraction. QC matches it to the acquisition CSV.
+            def includeFractionId = params.quantitate_ProteomicDIA.quantitation_method == 'OpenSWATH' ||
+                                    records.collect { it[1] }.toSet().size() > 1
+            [records, includeFractionId, idxmlCsv, mzmlCsv, psmTsv, peptideTsv, config, resources]
         }
     call_spectral_library(libraryInput)
 
@@ -203,15 +210,15 @@ workflow {
     create_qc_inputs(
         call_search_dia.out.result,
         call_validate_psm.out.result.map { records, dir -> dir },
-        call_spectral_library.out.result.map { records, dir -> dir },
+        call_spectral_library.out.result.map { records, includeFractionId, dir -> dir },
         call_quantitate_dia.out.result,
         quantSamples
     )
     qcInput = create_qc_inputs.out.input.combine(qcConfig)
         .map { mzmlCsv, searchCsv, filteredCsv, featuresCsv, proteinGroups,
-               libraryTsv, exportSummary, diannReport, config, resources ->
+               libraryTsv, exportSummary, quantitationReport, config, resources ->
             [mzmlCsv, searchCsv, filteredCsv, featuresCsv, proteinGroups,
-             libraryTsv, exportSummary, diannReport, config, resources]
+             libraryTsv, exportSummary, quantitationReport, config, resources]
         }
     call_qc_dia(qcInput)
 
@@ -219,7 +226,7 @@ workflow {
         build_proteovault(
             call_search_dia.out.result.map { records, dir -> dir },
             call_validate_psm.out.result.map { records, dir -> dir },
-            call_spectral_library.out.result.map { records, dir -> dir },
+            call_spectral_library.out.result.map { records, includeFractionId, dir -> dir },
             call_quantitate_dia.out.result,
             call_qc_dia.out.result,
             create_quantitation_csv.out.input.map { inputCsv, libraryTsv -> inputCsv },

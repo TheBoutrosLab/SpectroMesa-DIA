@@ -137,11 +137,12 @@ Choose another case by replacing the final argument:
 | --- | --- |
 | `test_integration_MSFragger_ProteinProphet_DIANN` | E. coli mzML input, MSFragger, ProteinProphet grouping, and DIA-NN quantitation |
 | `test_integration_MSFragger_Epifany_DIANN` | The E. coli mzML workflow with EPIFANY grouping |
+| `test_integration_MSFragger_ProteinProphet_OpenSWATH` | Two demultiplexed E. coli mzMLs, ProteinProphet, OpenSWATH, and cohort QC |
 | `test_integration_MSFragger_ProteinProphet_DIANN_multifraction` | Two E. coli samples with three fractions each, including fraction-aware library generation and quantitation aggregation |
 | `test_integration_MSConvert_MSFragger_ProteinProphet_DIANN` | Two E. coli Thermo RAW files, including conversion before searching |
 | `test_integration_diaTracer_MSFragger_ProteinProphet_DIANN` | A HeLa Bruker diaPASEF acquisition, including reconstruction for search and quantitation from the original `.d` data |
 
-All cases listed here also run QC and build the ProteoVault results database. These are integration runs using the actual analysis tools, so they take longer than a configuration check. The current cases check pipeline execution; they do not define numerical assertions for expected identification counts or intensities.
+All listed cases run QC. Cases using ProteinProphet or EPIFANY also build the ProteoVault database. These are integration runs using the actual analysis tools, so they take longer than a configuration check. The current cases check pipeline execution; they do not define numerical assertions for expected identification counts or intensities.
 
 ## Check results and investigate failures
 

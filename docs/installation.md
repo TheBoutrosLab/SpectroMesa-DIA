@@ -11,7 +11,7 @@ Install or load the following on the machine that launches the pipeline:
 | Nextflow | **24.10.6** with the **v1 syntax parser** is recommended. See below for selecting the version and parser. |
 | Container runtime | Docker, Apptainer, or Singularity. Choose the runtime available on your workstation or cluster. |
 
-Most analysis tools, including OpenMS, MSBooster, Percolator, EasyPQP, DIA-NN, and ProteoVault, are supplied through the configured container images. MSFragger must be obtained separately; Bruker data also require diaTracer and the Bruker reader libraries described below.
+Most analysis tools, including OpenMS, MSBooster, Percolator, EasyPQP, DIA-NN, OpenSWATH, PyProphet, TRIC, and ProteoVault, are supplied through the configured container images. MSFragger must be obtained separately; Bruker data also require diaTracer and the Bruker reader libraries described below.
 
 ## Set up Nextflow
 

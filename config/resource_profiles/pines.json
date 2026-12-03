@@ -6,6 +6,7 @@
             "convert_msdata_OpenMS": {"cpus": 2, "memory": "16 GB"},
             "convert_msdata_ProteoWizard": {"cpus": 1, "memory": "16 GB"},
             "index_msdata": {"cpus": 2, "memory": "16 GB"},
+            "normalize_mzml": {"cpus": 1, "memory": "4 GB"},
             "pick_peaks": {"cpus": 4, "memory": "32 GB"}
         },
         "search_ProteomicDIA": {
@@ -196,6 +197,70 @@
             "aggregate_DIANNQuantitation": {
                 "cpus": 1,
                 "memory": "16 GB"
+            },
+            "validate_EasyPQPLibrary": {
+                "cpus": 1,
+                "memory": "2 GB"
+            },
+            "prepare_OpenSWATHAssayLibrary": {
+                "cpus": 4,
+                "memory": "16 GB"
+            },
+            "generate_OpenSWATHDecoys": {
+                "cpus": 4,
+                "memory": "16 GB"
+            },
+            "quantitate_OpenSWATH": {
+                "cpus": 16,
+                "memory": "64 GB"
+            },
+            "merge_OpenSWATHFeatures": {
+                "cpus": 1,
+                "memory": "16 GB"
+            },
+            "score_OpenSWATHPeakGroups": {
+                "cpus": 8,
+                "memory": "32 GB"
+            },
+            "export_OpenSWATHCandidates": {
+                "cpus": 1,
+                "memory": "16 GB"
+            },
+            "select_OpenSWATHFeatures": {
+                "cpus": 1,
+                "memory": "16 GB"
+            },
+            "align_OpenSWATHFeatures": {
+                "cpus": 1,
+                "memory": "32 GB"
+            },
+            "write_OpenSWATHReportManifest": {
+                "cpus": 1,
+                "memory": "2 GB"
+            },
+            "aggregate_OpenSWATHQuantitation": {
+                "cpus": 1,
+                "memory": "16 GB"
+            },
+            "write_OpenSwathWorkflowINI": {
+                "cpus": 1,
+                "memory": "2 GB"
+            },
+            "prepare_TRICInput": {
+                "cpus": 1,
+                "memory": "16 GB"
+            },
+            "split_OpenSWATHCandidates": {
+                "cpus": 1,
+                "memory": "16 GB"
+            },
+            "infer_OpenSWATHPeptide": {
+                "cpus": 1,
+                "memory": "16 GB"
+            },
+            "infer_OpenSWATHProtein": {
+                "cpus": 1,
+                "memory": "16 GB"
             }
         },
         "qc_ProteomicDIA": {
@@ -235,7 +300,7 @@
                 "cpus": 1,
                 "memory": "4 GB"
             },
-            "summarize_DIANN_report": {
+            "summarize_quantitation_report": {
                 "cpus": 2,
                 "memory": "32 GB"
             },

@@ -102,6 +102,8 @@ Protein-group export also has a method-specific minimum probability: `proteinpro
 
 ## Configure quantitation and outputs
 
+Set `quantitate_ProteomicDIA.quantitation_method = 'OpenSWATH'` inside `params` to select OpenSWATH. Choose retention-time calibration appropriate for your library. The [quantitation guide](pipelines/quantitation.md#openswath-workflow) shows a complete example and explains the PyProphet, TRIC, and reporting options.
+
 The following DIA-NN settings are already supplied by default and shown in the template. Review them in the quoted `'DIA-NN'` block inside `quantitate_ProteomicDIA`:
 
 ```groovy
@@ -122,7 +124,7 @@ quantitate_ProteomicDIA {
 
 Fraction handling is derived from the acquisition CSV. You do not need to set a separate fractionation switch: the pipeline prepares the library and quantitation inputs, runs quantitation by fraction when needed, and produces sample-level quantitative outputs.
 
-QC follows quantitation, and ProteoVault database assembly is enabled by default (`run_proteovault = true`). Leave this unchanged to generate the database. To skip database assembly while retaining the analysis and QC outputs, set `run_proteovault = false` directly inside `params`.
+QC follows quantitation, and ProteoVault database assembly is enabled by default (`run_proteovault = true`). Database assembly supports DIA-NN and OpenSWATH when ProtLoom is disabled. To skip database assembly while retaining the analysis and QC outputs, set `run_proteovault = false` directly inside `params`.
 
 ## Choose the execution environment
 
@@ -160,6 +162,8 @@ params.additional_resource_profile_dir = '/path/to/resource_profiles'
 ```
 
 Place these assignments before `methods.setup()`, then select your container profile when launching. Keep all entries in the copied JSON file, including the memory setting for `search_database_MSFragger`; edit their values to fit the resources available to you.
+
+When upgrading a custom profile from quantitate-ProteomicDIA 1.x, copy the new process entries from the bundled profile’s `children.quantitate_ProteomicDIA` section. For QC, rename `summarize_DIANN_report` to `summarize_quantitation_report`. The profile validator checks the complete process list for either quantitation method.
 
 ## A complete example
 

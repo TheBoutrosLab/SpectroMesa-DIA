@@ -12,7 +12,8 @@ Within it, results are grouped into versioned directories. The `*` in the paths 
 
 | To find… | Look under… |
 | --- | --- |
-| Quantitative reports and matrices | `quantitate-ProteomicDIA-*/<dataset_id>/output/DIA-NN/` |
+| DIA-NN reports and matrices | `quantitate-ProteomicDIA-*/<dataset_id>/output/DIA-NN/` |
+| OpenSWATH reports and matrices | `quantitate-ProteomicDIA-*/<dataset_id>/output/OpenSWATH/` |
 | QC summaries and plots | `qc-ProteomicDIA-*/<dataset_id>/output/` |
 | Validated identifications and protein groups | `validate-ProteomicPSM-*/` |
 | Original search results | `search-ProteomicDIA-*/` |
@@ -29,17 +30,17 @@ For most protein-level comparisons, start with the **protein-group matrix**. Use
 | --- | --- | --- |
 | `<dataset_id>-report.pg_matrix.tsv` | Protein groups | Protein-group abundance estimates. |
 | `<dataset_id>-report.pr_matrix.tsv` | Precursors: a peptide sequence with a particular modification state and charge | Normalized precursor quantities. |
-| `<dataset_id>-report.modified_peptide_matrix.tsv` | Modified peptide sequences, with charge states combined | Summed precursor quantities; generated for fractionated analyses. |
-| `<dataset_id>-report.stripped_peptide_matrix.tsv` | Peptide sequences, with modifications and charge states combined | Summed precursor quantities; generated for fractionated analyses. |
+| `<dataset_id>-report.modified_peptide_matrix.tsv` | Modified peptide sequences, with charge states combined | Summed precursor quantities. Generated for OpenSWATH and fractionated DIA-NN analyses. |
+| `<dataset_id>-report.stripped_peptide_matrix.tsv` | Peptide sequences, with modifications and charge states combined | Summed precursor quantities. Generated for OpenSWATH and fractionated DIA-NN analyses. |
 
-The identifying columns describe each row; the remaining columns hold quantities for individual samples or runs. Use `acquisitions.tsv` in the same directory to match acquisition names to the `sample_name` values in your input CSV. Fractionated matrices use sample names directly, with one quantity column per sample. Technical replicates remain separate only when you gave them distinct sample names.
+The identifying columns describe each row; the remaining columns hold quantities for individual samples or runs. Use `acquisitions.tsv` in the same directory to match each acquisition filename to its `sample_name` and `fraction_id`. OpenSWATH also records the resolved path in `acquisition_path`. Fractionated matrices use sample names directly, with one quantity column per sample. Technical replicates remain separate only when you gave them distinct sample names.
 
 These are abundance measurements, not differential-abundance test results or absolute protein concentrations. Blank cells indicate missing quantities. Keep missing values distinct from measured zeros when preparing a matrix for downstream analysis.
 
 !!! important "A protein-group row can represent several proteins"
-    Protein groups are assigned upstream by ProteinProphet, Fido, or EPIFANY and retained by DIA-NN under the default configuration. A group quantity does not establish a separate abundance for every member of that group. Preserve the group identifiers when joining results to annotations.
+    Protein groups are assigned upstream by ProteinProphet, Fido, or EPIFANY and retained by both workflows under the default configuration. A group quantity does not establish a separate abundance for every member of that group. Preserve the group identifiers when joining results to annotations.
 
-Unfractionated analyses retain DIA-NN's native quantitative outputs. Fractionated analyses produce combined matrices as described below. DIA-NN's [output documentation](https://github.com/vdemichev/DiaNN#output) explains the native report and matrix conventions; the exact output depends on the DIA-NN version and settings used in your run.
+Unfractionated DIA-NN analyses retain DIA-NN's native quantitative outputs. See below for [fractionated experiments](#interpret-fractionated-experiments). DIA-NN's [output documentation](https://github.com/vdemichev/DiaNN#output) explains the native report and matrix conventions; the exact output depends on the DIA-NN version and settings used in your run.
 
 ### Inspect the detailed report
 
@@ -82,11 +83,13 @@ Open these HTML files in a browser; they work offline. They display a selection 
 
 ## Interpret fractionated experiments
 
+OpenSWATH keeps a separate row for each fraction in the precursor and peptide matrices (`Fraction.ID`). Its protein-group matrix reports one quantity per sample across fractions.
+
 For fractionated data, DIA-NN quantifies each fraction separately. The final tables combine the accepted precursor observations across fractions, so the matrices have one quantity column per sample rather than one per fraction.
 
 Repeated precursor quantities are summed across observed fractions. Modified-peptide and stripped-peptide quantities are then summed from those precursor quantities. Protein-group MaxLFQ estimates are recalculated from the combined precursor quantities using the DIA-NN R package; they are not obtained by summing the fraction-level `PG.MaxLFQ` values. No additional intensity scaling is applied between fractions.
 
-Use `<dataset_id>-report.fraction_coverage.tsv` to inspect the observed precursor coverage and signal for each sample/fraction pair. The accompanying `acquisitions.tsv` preserves the mapping back to the original acquisitions. Acquisition QC remains fraction-specific, while the final quantitation QC is sample-level.
+Use `<dataset_id>-report.fraction_coverage.tsv` to inspect the observed precursor coverage and signal for each sample/fraction pair. The accompanying `acquisitions.tsv` preserves the mapping back to the original acquisitions. For DIA-NN, acquisition QC remains fraction-specific, while the final quantitation QC is sample-level.
 
 !!! important "Some report fields describe one representative fraction"
     The combined report retains scores, retention times, q-values, and other fields that cannot meaningfully be summed from a representative observation with the lowest precursor q-value. `Representative.Fraction.ID` identifies that fraction, and `Uncombined.Fields.Scope` labels these fields. The retained q-values are not newly calculated across fractions.
@@ -101,7 +104,7 @@ The selected protein-grouping method also produces cohort outputs under `<datase
 
 ## Analyze the results with ProteoVaultR
 
-ProteoVault database assembly is enabled by default. The generated DuckDB file is located at:
+ProteoVault database assembly is enabled by default when ProtLoom is disabled. The generated DuckDB file is located at:
 
 ```text
 <output_dir>/SpectroMesa-DIA-<version>/<dataset_id>.proteovault.duckdb
