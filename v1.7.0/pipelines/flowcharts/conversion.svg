@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="850" viewBox="0 0 1040 850" role="img" aria-labelledby="title description">
+  <title id="title">MS data conversion workflow</title>
+  <desc id="description">The sample CSV supplies MS data files and any WIFF scan companions. Select ProteoWizard conversion, OpenMS conversion, or normalization of existing mzML. The conversion routes share optional indexing and OpenMS peak picking. ProteoWizard demultiplexing triggers spectrum ID normalization. Existing mzML in normalization-only mode goes directly to ID normalization. The pipeline publishes final files by sample.</desc>
+  <defs>
+    <style>
+      text { font-family: Helvetica, Arial, sans-serif; fill: #173044; text-anchor: middle; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .title { font-size: 19px; font-weight: 700; }
+      .body { font-size: 15px; fill: #526879; }
+      .edge { font-size: 14px; fill: #526879; }
+      .edge-start { text-anchor: start; }
+      .edge-end { text-anchor: end; }
+      .line { fill: none; stroke: #4b6172; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .bypass { stroke-dasharray: 7 6; }
+      .input { fill: #eff4f8; stroke: #9bb1c2; }
+      .pwiz-lane { fill: #edf4fd; stroke: #a9bfdc; }
+      .openms-lane { fill: #ebf7f2; stroke: #a2cbb8; }
+      .normalize-lane { fill: #f3f7fb; stroke: #cbdbe9; }
+      .process { fill: #fff; stroke: #7398c7; }
+      .openms-process { fill: #fff; stroke: #70aa90; }
+      .output { fill: #fff8e8; stroke: #d2a956; }
+      .card { stroke-width: 1.8; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#4b6172" />
+    </marker>
+  </defs>
+
+  <rect width="1040" height="850" fill="#fff" />
+
+  <!-- Input and mutually exclusive routes -->
+  <path class="line" d="M 520 100 V 132 M 206 132 H 882" />
+  <path class="line" d="M 206 132 V 156" marker-end="url(#arrow)" />
+  <path class="line" d="M 569 132 V 156" marker-end="url(#arrow)" />
+  <path class="line" d="M 882 132 V 156" marker-end="url(#arrow)" />
+
+  <!-- Conversion convergence and optional postprocessing -->
+  <path class="line" d="M 206 298 V 325 H 569 V 298" />
+  <path class="line" d="M 388 325 V 365" marker-end="url(#arrow)" />
+  <path class="line" d="M 388 431 V 490" marker-end="url(#arrow)" />
+  <path class="line" d="M 388 556 V 620" marker-end="url(#arrow)" />
+  <path class="line" d="M 388 704 V 747" marker-end="url(#arrow)" />
+  <path class="line bypass" d="M 388 345 H 628 V 453 H 388" />
+  <path class="line bypass" d="M 388 474 H 628 V 576 H 388" />
+  <path class="line bypass" d="M 388 596 H 126 V 726 H 388" />
+  <path class="line" d="M 882 298 V 663 H 588" marker-end="url(#arrow)" />
+
+  <rect class="card input" x="190" y="24" width="660" height="76" rx="13" />
+  <text class="title" x="520" y="56">Input CSV and MS data files</text>
+  <text class="body" x="520" y="80">sample_name, fraction_id, path · scan companion for WIFF</text>
+  <text class="edge edge-end" x="506" y="121">Select one route</text>
+
+  <rect class="card pwiz-lane" x="32" y="156" width="348" height="142" rx="17" />
+  <rect class="card openms-lane" x="395" y="156" width="348" height="142" rx="17" />
+  <rect class="card normalize-lane" x="758" y="156" width="248" height="142" rx="17" />
+  <path class="line" d="M 206 280 V 298 M 569 280 V 298 M 882 280 V 298" />
+
+  <text class="heading" x="206" y="186">ProteoWizard</text>
+  <rect class="card process" x="50" y="200" width="312" height="80" rx="12" />
+  <text class="title" x="206" y="225">convert_msdata_ProteoWizard</text>
+  <text class="body" x="206" y="247">msconvert · optional vendor peak picking</text>
+  <text class="body" x="206" y="267">Demultiplexing via pwiz_extra_args</text>
+
+  <text class="heading" x="569" y="186">OpenMS</text>
+  <rect class="card openms-process" x="413" y="200" width="312" height="80" rx="12" />
+  <text class="title" x="569" y="235">convert_msdata_OpenMS</text>
+  <text class="body" x="569" y="258">FileConverter · optional vendor peak picking</text>
+
+  <text class="heading" x="882" y="186">Normalize only</text>
+  <rect class="card input" x="775" y="200" width="214" height="80" rx="12" />
+  <text class="title" x="882" y="235">Existing mzML</text>
+  <text class="body" x="882" y="258">normalize_demux_ids = true</text>
+
+  <rect class="card openms-process" x="188" y="365" width="400" height="66" rx="12" />
+  <text class="title" x="388" y="393">index_msdata</text>
+  <text class="body" x="388" y="416">FileConverter · run_index = true</text>
+  <text class="edge edge-start" x="642" y="403">run_index = false</text>
+
+  <rect class="card openms-process" x="188" y="490" width="400" height="66" rx="12" />
+  <text class="title" x="388" y="518">pick_peaks</text>
+  <text class="body" x="388" y="541">PeakPickerHiRes · peak_picking_openms = true</text>
+  <text class="edge edge-start" x="642" y="529">peak_picking_openms = false</text>
+
+  <rect class="card process" x="188" y="620" width="400" height="84" rx="12" />
+  <text class="title" x="388" y="647">normalize_mzml</text>
+  <text class="body" x="388" y="670">NormalizeMzML.py · after ProteoWizard demultiplexing</text>
+  <text class="body" x="388" y="691">Normalize spectrum IDs and rebuild an existing index</text>
+  <text class="edge edge-end" x="112" y="655">Normalization</text>
+  <text class="edge edge-end" x="112" y="675">disabled</text>
+
+  <rect class="card output" x="188" y="747" width="400" height="77" rx="13" />
+  <text class="title" x="388" y="780">Final MS data</text>
+  <text class="body" x="388" y="803">Output files grouped by sample</text>
+</svg>
