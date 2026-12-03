@@ -136,7 +136,7 @@
 <li>Run <code>proteovault build</code> for the DIA workflow.</li>
 <li>Run <code>proteovault validate</code> on the resulting database before publishing it.</li>
 </ol>
-<p>Database creation is already enabled by default. It follows QC and does not change the identification or quantitation results.</p>
+<p>Database creation follows QC for DIA-NN and OpenSWATH when ProtLoom is disabled. The OpenSWATH importer preserves each sample/fraction/precursor measurement and stores protein-group quantities at the sample level.</p>
 <h2 id="inputs-and-outputs">Inputs and outputs</h2>
 <p>SpectroMesa-DIA supplies all inputs automatically. The published database is:</p>
 <pre><code class="language-text">&lt;output_dir&gt;/SpectroMesa-DIA-&lt;version&gt;/&lt;dataset_id&gt;.proteovault.duckdb
@@ -163,13 +163,13 @@
 <tr>
 <td><code>proteovault_version</code></td>
 <td>Text</td>
-<td><code>0.2.5</code></td>
+<td><code>0.2.7</code></td>
 <td>Version used to select the default ProteoVault image.</td>
 </tr>
 <tr>
 <td><code>docker_image_proteovault</code></td>
 <td>Text</td>
-<td><code>ghcr.io/theboutroslab/proteovault:0.2.5</code></td>
+<td><code>ghcr.io/theboutroslab/proteovault:&lt;proteovault_version&gt;</code></td>
 <td>Container used to build and validate the database. Follows <code>proteovault_version</code> unless you supply a custom image.</td>
 </tr>
 </tbody>

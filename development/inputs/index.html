@@ -201,7 +201,7 @@ sample_01,2,human,/data/sample_01_fraction_2.mzML
 sample_02,1,human,/data/sample_02_fraction_1.mzML
 sample_02,2,human,/data/sample_02_fraction_2.mzML
 </code></pre>
-<p>Each sample/fraction pair must be unique. The pipeline detects fractionation when the table contains more than one distinct fraction identifier. It uses these assignments during analysis and combines the fraction-level quantitative results into sample-level outputs. Give biological and technical replicates different sample names; fraction identifiers should describe fractions of the same sample.</p>
+<p>Each sample/fraction pair must be unique, and every sample must have the same set of fraction IDs for quantitation. The pipeline detects fractionation when the table contains more than one distinct fraction identifier. It uses these assignments during analysis and combines the fraction-level quantitative results into sample-level outputs. Give biological and technical replicates different sample names; fraction identifiers should describe fractions of the same sample.</p>
 <h3 id="acquisition-paths-and-filenames">Acquisition paths and filenames</h3>
 <p>You can use absolute paths, as in the examples above, or paths relative to the directory containing the CSV. For example, if the CSV is <code>/project/inputs/acquisitions.csv</code>, a <code>path</code> value of <code>../data/sample_01.raw</code> refers to <code>/project/data/sample_01.raw</code>. All listed files and directories must exist and be accessible during the run. List each acquisition path only once.</p>
 <p>For identifiers, use letters, numbers, underscores, and hyphens, starting with a letter or number. This convention works for both file inputs and Bruker data.</p>
@@ -220,7 +220,7 @@ sample_02,1,human,/data/sample_02.wiff,/data/sample_02.wiff.scan
 sample_01,1,human,/data/sample_01.d
 sample_02,1,human,/data/sample_02.d
 </code></pre>
-<p>The pipeline reconstructs spectra for identification and library generation, while DIA-NN uses the original <code>.d</code> acquisitions for quantitation. Keep those directories available throughout the analysis.</p>
+<p>The pipeline reconstructs spectra for identification and library generation, while DIA-NN uses the original <code>.d</code> acquisitions for quantitation. For OpenSWATH, select the official OpenMS tools image to read the same directories directly. See the <a href="../pipelines/quantitation/#bruker-diapasef-input">Bruker diaPASEF configuration</a>.</p>
 <h2 id="protein-sequence-database">Protein sequence database</h2>
 <h3 id="choose-a-reference-proteome">Choose a reference proteome</h3>
 <p>For a typical experiment, start with the <strong>gene-centric UniProt reference proteome</strong> for the species you are studying. Use the canonical protein FASTA. For human and mouse, expect <strong>about 20,000 proteins</strong> before adding contaminants and decoys. UniProt distributes additional isoform sequences separately in files ending in <code>_additional.fasta.gz</code>. See the <a href="https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/reference_proteomes/README">UniProt reference proteome file descriptions</a>.</p>

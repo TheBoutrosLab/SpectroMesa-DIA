@@ -276,6 +276,10 @@ python3 test/run-nftest.py test_integration_MSFragger_ProteinProphet_DIANN
 <td>The E. coli mzML workflow with EPIFANY grouping</td>
 </tr>
 <tr>
+<td><code>test_integration_MSFragger_ProteinProphet_OpenSWATH</code></td>
+<td>Two demultiplexed E. coli mzMLs, ProteinProphet, OpenSWATH, and cohort QC</td>
+</tr>
+<tr>
 <td><code>test_integration_MSFragger_ProteinProphet_DIANN_multifraction</code></td>
 <td>Two E. coli samples with three fractions each, including fraction-aware library generation and quantitation aggregation</td>
 </tr>
@@ -289,7 +293,7 @@ python3 test/run-nftest.py test_integration_MSFragger_ProteinProphet_DIANN
 </tr>
 </tbody>
 </table>
-<p>All cases listed here also run QC and build the ProteoVault results database. These are integration runs using the actual analysis tools, so they take longer than a configuration check. The current cases check pipeline execution; they do not define numerical assertions for expected identification counts or intensities.</p>
+<p>All listed cases run QC. Cases using ProteinProphet or EPIFANY also build the ProteoVault database. These are integration runs using the actual analysis tools, so they take longer than a configuration check. The current cases check pipeline execution; they do not define numerical assertions for expected identification counts or intensities.</p>
 <h2 id="check-results-and-investigate-failures">Check results and investigate failures</h2>
 <p>The launcher prints the selected case, work directory, and output root before NFTest starts. Check its completion message and exit status, then inspect the published outputs using <a href="../results/">Understanding results</a>.</p>
 <p>The resolved run root is <code>NFT_RUN_ROOT</code>, with the Slurm job-ID directory added for <code>boutroslab_aws</code>:</p>

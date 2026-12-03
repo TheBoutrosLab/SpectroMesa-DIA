@@ -344,6 +344,7 @@ cp /path/to/SpectroMesa-DIA/config/template.config run.config
 <p>A minimum group probability of <code>0.01</code> is not a 1% FDR cutoff. Keep the meaning of each threshold in mind when changing identification filters or comparing protein-grouping methods.</p>
 </div>
 <h2 id="configure-quantitation-and-outputs">Configure quantitation and outputs</h2>
+<p>Set <code>quantitate_ProteomicDIA.quantitation_method = 'OpenSWATH'</code> inside <code>params</code> to select OpenSWATH. Choose retention-time calibration appropriate for your library. The <a href="../pipelines/quantitation/#openswath-workflow">quantitation guide</a> shows a complete example and explains the PyProphet, TRIC, and reporting options.</p>
 <p>The following DIA-NN settings are already supplied by default and shown in the template. Review them in the quoted <code>'DIA-NN'</code> block inside <code>quantitate_ProteomicDIA</code>:</p>
 <pre><code class="language-groovy">quantitate_ProteomicDIA {
     'DIA-NN' {
@@ -360,7 +361,7 @@ cp /path/to/SpectroMesa-DIA/config/template.config run.config
 <p><code>no_prot_inf</code> defaults to <code>true</code>; leave it unchanged. You do not need to add this setting yourself. This keeps DIA-NN protein inference disabled and retains the protein groups assigned by ProteinProphet, Fido, or EPIFANY. Setting it to <code>false</code> would allow DIA-NN to infer new protein groups.</p>
 </div>
 <p>Fraction handling is derived from the acquisition CSV. You do not need to set a separate fractionation switch: the pipeline prepares the library and quantitation inputs, runs quantitation by fraction when needed, and produces sample-level quantitative outputs.</p>
-<p>QC follows quantitation, and ProteoVault database assembly is enabled by default (<code>run_proteovault = true</code>). Leave this unchanged to generate the database. To skip database assembly while retaining the analysis and QC outputs, set <code>run_proteovault = false</code> directly inside <code>params</code>.</p>
+<p>QC follows quantitation, and ProteoVault database assembly is enabled by default (<code>run_proteovault = true</code>). Database assembly supports DIA-NN and OpenSWATH when ProtLoom is disabled. To skip database assembly while retaining the analysis and QC outputs, set <code>run_proteovault = false</code> directly inside <code>params</code>.</p>
 <h2 id="choose-the-execution-environment">Choose the execution environment</h2>
 <h3 id="container-runtime">Container runtime</h3>
 <p>Choose the profile matching the container runtime available on your machine:</p>
@@ -420,6 +421,7 @@ cp /path/to/SpectroMesa-DIA/config/template.config run.config
 params.additional_resource_profile_dir = '/path/to/resource_profiles'
 </code></pre>
 <p>Place these assignments before <code>methods.setup()</code>, then select your container profile when launching. Keep all entries in the copied JSON file, including the memory setting for <code>search_database_MSFragger</code>; edit their values to fit the resources available to you.</p>
+<p>When upgrading a custom profile from quantitate-ProteomicDIA 1.x, copy the new process entries from the bundled profile’s <code>children.quantitate_ProteomicDIA</code> section. For QC, rename <code>summarize_DIANN_report</code> to <code>summarize_quantitation_report</code>. The profile validator checks the complete process list for either quantitation method.</p>
 <h2 id="a-complete-example">A complete example</h2>
 <p>This example configures an unfractionated human DIA cohort with ProteinProphet and the database prepared in <a href="../inputs/">Preparing inputs</a>. Replace the paths with your own and review the search settings for your preparation and instrument. Save the file as <code>run.config</code> and select the runtime and resource profiles when launching.</p>
 <pre><code class="language-groovy">includeConfig &quot;${projectDir}/config/default.config&quot;

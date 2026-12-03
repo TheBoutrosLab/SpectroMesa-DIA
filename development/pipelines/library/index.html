@@ -141,7 +141,7 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="spectral-library-generation">Spectral library generation</h1>
-<p><strong>EasyPQP</strong> combines validated identification evidence and measured spectra into the library used by DIA-NN for quantitation. Protein labels come from the upstream grouping method.</p>
+<p><strong>EasyPQP</strong> combines validated identification evidence and measured spectra into the library used by DIA-NN or OpenSWATH for quantitation. Protein labels come from the upstream grouping method.</p>
 <p><img alt="Spectral library generation workflow" src="../flowcharts/library.svg" /></p>
 <p><a href="../flowcharts/library.svg">Open the original flowchart at full size</a>.</p>
 <h2 id="how-it-works">How it works</h2>
@@ -149,7 +149,7 @@
 <li>Match each sample’s validated idXML to its mzML acquisitions. For samples with multiple fractions, OpenMS IDRipper separates the identification records by source acquisition.</li>
 <li>Prepare an EasyPQP-compatible idXML using Percolator posterior error probabilities, then extract the corresponding PSM and fragment-peak information.</li>
 <li>Build the library using the accepted PSM and peptide reports from validation. These reports determine the accepted evidence and protein labels.</li>
-<li>For fractionated experiments, build a library for each <code>fraction_id</code> across samples, label its rows by fraction, and combine the fraction libraries into one TSV for <a href="../quantitation/">quantitation</a>.</li>
+<li>For fractionated experiments, build a library for each <code>fraction_id</code> across samples, label its rows by fraction, and combine the fraction libraries into one TSV for <a href="../quantitation/">quantitation</a>. OpenSWATH also retains the input fraction ID in single-fraction libraries so its report matches the QC acquisition manifest.</li>
 </ol>
 <h2 id="inputs-and-outputs">Inputs and outputs</h2>
 <p>All inputs are supplied automatically: mzML acquisitions, validated idXML files, and the cohort PSM and peptide reports. The main output is the EasyPQP TSV used by the next step, with a SHA-512 checksum. Optional intermediate files can help investigate a failed library build.</p>
@@ -255,8 +255,8 @@
 <tr>
 <td><code>fractionated</code></td>
 <td>Boolean</td>
-<td>Detected from the acquisition manifest</td>
-<td>Handle multiple fractions. SpectroMesa-DIA sets this from the fraction identifiers in your input CSV.</td>
+<td>Set automatically</td>
+<td>Group spectra by the input fraction ID for multi-fraction cohorts and for every OpenSWATH run.</td>
 </tr>
 <tr>
 <td><code>idxml_score_type</code></td>

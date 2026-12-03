@@ -147,9 +147,10 @@
 <li>Extract acquisition metrics from mzML files or the original Bruker <code>.d</code> directories.</li>
 <li>Summarize unfiltered search results, filtered identifications, and available MSBooster feature files.</li>
 <li>Summarize the selected protein groups and the evidence exported for library generation.</li>
-<li>Summarize the DIA-NN report and produce metric tables and Plotly MS1 peak maps.</li>
+<li>Summarize the selected DIA-NN or OpenSWATH report and produce metric tables and Plotly MS1 peak maps.</li>
 </ol>
 <p>This step reports what happened during the analysis; it does not change identification thresholds or quantitation results. Sample-level quantitation summaries and acquisition-level summaries describe different units when samples have multiple fractions.</p>
+<p>OpenSWATH precursor counts and quantity distributions are reported per sample and fraction. Protein-group metrics count each group once per sample. DIA-NN metrics remain sample-level. The QC table records the engine in <code>source_process</code>.</p>
 <h2 id="inputs-and-outputs">Inputs and outputs</h2>
 <p>SpectroMesa-DIA supplies all result files and manifests automatically. For Bruker data, the acquisition manifest retains both the reconstructed mzML used for search matching and the original <code>.d</code> path used for acquisition QC.</p>
 <p>Outputs include QC TSV files and interactive HTML peak maps. The selected pyOpenMS image must support BrukerTimsFile for <code>.d</code> input; the default QC image uses pyOpenMS <code>3.6.0</code>. Plotly is supplied by the configured MultiQC image. See <a href="../../results/">Understanding results</a> for output locations.</p>
@@ -253,10 +254,16 @@
 <td>Validation EasyPQP export summary TSV</td>
 </tr>
 <tr>
-<td><code>diann_report</code></td>
+<td><code>quantitation_method</code></td>
+<td>Text</td>
+<td>From quantitation</td>
+<td>Identifies DIA-NN or OpenSWATH in the published metrics.</td>
+</tr>
+<tr>
+<td><code>quantitation_report</code></td>
 <td>Path</td>
-<td>Final DIA-NN report</td>
-<td>Final aggregated DIA-NN report TSV</td>
+<td>Final quantitation report</td>
+<td>Cohort TSV published by the selected engine.</td>
 </tr>
 <tr>
 <td><code>output_dir</code></td>
@@ -268,7 +275,7 @@
 </table>
 <h3 id="computing-and-temporary-files">Computing and temporary files</h3>
 <p>The <a href="../../parameters/#computing-and-temporary-files">shared parameter reference</a> describes CPU, memory, work-directory, and container-cache settings. This pipeline declares: <code>work_dir</code>, <code>base_resource_update</code>, <code>max_cpus</code>, <code>max_memory</code>, <code>min_cpus</code>, <code>min_memory</code>, <code>resource_allocation_profile_tag</code>, <code>ucla_cds</code>.</p>
-<p>The tables were checked against the <a href="https://github.com/TheBoutrosLab/pipeline-qc-ProteomicDIA/tree/1ade9cc46fd2af862fa91eeb823e8734c9335a77/config">individual pipeline configuration</a> and the SpectroMesa-DIA settings that select this workflow.</p>
+<p>The tables were checked against the <a href="https://github.com/TheBoutrosLab/pipeline-qc-ProteomicDIA/tree/fc9afcc1af31c877cd37059786823d4e0c6e6b00/config">individual pipeline configuration</a> and the SpectroMesa-DIA settings that select this workflow.</p>
 <h2 id="related-steps">Related steps</h2>
 <p><a href="../../overview/">Overview</a> · <a href="../../parameters/">Shared parameters</a> · <a href="../../configuration/">Configuring an analysis</a></p>
 <h2 id="references">References</h2>

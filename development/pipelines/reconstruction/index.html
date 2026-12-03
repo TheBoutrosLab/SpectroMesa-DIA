@@ -147,7 +147,7 @@
 <li>Copy each <code>.d</code> acquisition into its task directory so reconstruction can write its working files without changing the source data.</li>
 <li>Run diaTracer once per acquisition, linking precursor and fragment features by retention time, ion mobility, and signal correlation.</li>
 <li>Publish the reconstructed mzML and its SHA-512 checksum.</li>
-<li>Send the reconstructed spectra to <a href="../search/">database search</a>, while retaining the original <code>.d</code> acquisitions for <a href="../quantitation/">DIA-NN quantitation</a> and acquisition QC.</li>
+<li>Send the reconstructed spectra to <a href="../search/">database search</a>, while retaining the original <code>.d</code> acquisitions for <a href="../quantitation/">quantitation</a> and acquisition QC.</li>
 </ol>
 <h2 id="inputs-and-outputs">Inputs and outputs</h2>
 <p>The acquisition CSV supplies the sample name, fraction identifier, and <code>.d</code> directory. Set the shared <code>diatracer_executable</code> and <code>bruker_lib_dir</code> paths as described in <a href="../../installation/#additional-files-for-bruker-diapasef-data">Installation</a>. SpectroMesa-DIA passes them to this step automatically.</p>

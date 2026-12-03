@@ -151,7 +151,8 @@
 <li>Optionally apply OpenMS PeakPickerHiRes and an indexing pass. Both are disabled by default in SpectroMesa-DIA.</li>
 <li>Pass the resulting mzML files to <a href="../search/">database search</a> and <a href="../quantitation/">quantitation</a>.</li>
 </ol>
-<p>Existing mzML input bypasses conversion in SpectroMesa-DIA. The format options available in the standalone converter do not change the requirement for mzML in this analysis.</p>
+<p>For the demultiplexing filter to use with staggered windows, see <a href="../quantitation/#openswath-workflow">OpenSWATH input requirements</a>.</p>
+<p>When ProteoWizard demultiplexes data during conversion, convert-MSData automatically normalizes spectrum IDs for MSBooster. For acquisitions supplied as already-demultiplexed mzML, set <code>params.convert_MSData.normalize_demux_ids = true</code> to normalize the IDs directly without another conversion or peak-picking pass. The output keeps its usual filename and records each changed ID in the spectrum metadata.</p>
 <h2 id="inputs-and-outputs">Inputs and outputs</h2>
 <p>The input is the file list derived from your <a href="../../inputs/">acquisition CSV</a>. You do not need to prepare a separate conversion CSV. The output is a converted mzML for each acquisition, together with process logs.</p>
 <div class="admonition important">
@@ -200,6 +201,12 @@
 <td>Text</td>
 <td>--64</td>
 <td>Extra arguments to be passed to <code>MSConvert</code> (<em>e.g.</em> '--zlib', '--zlib --64 --inten64').</td>
+</tr>
+<tr>
+<td><code>normalize_demux_ids</code></td>
+<td>Boolean</td>
+<td>false</td>
+<td>Normalize IDs directly in existing mzML. All input files on the conversion route must be mzML when enabled.</td>
 </tr>
 <tr>
 <td><code>run_index</code></td>
@@ -251,6 +258,18 @@
 <td>ghcr.io/theboutroslab/openms-thirdparty:3.5.0</td>
 <td>Container image used for openms. Change only when using a compatible replacement image.</td>
 </tr>
+<tr>
+<td><code>pyopenms_version</code></td>
+<td>Text</td>
+<td>3.5.0</td>
+<td>Version used for the default normalization image.</td>
+</tr>
+<tr>
+<td><code>docker_image_pyopenms</code></td>
+<td>Text</td>
+<td>ghcr.io/theboutroslab/pyopenms:3.5.0</td>
+<td>Container used for mzML normalization.</td>
+</tr>
 </tbody>
 </table>
 <h3 id="automatically-supplied-settings">Automatically supplied settings</h3>
@@ -280,7 +299,7 @@
 </table>
 <h3 id="computing-and-temporary-files">Computing and temporary files</h3>
 <p>The <a href="../../parameters/#computing-and-temporary-files">shared parameter reference</a> describes CPU, memory, work-directory, and container-cache settings. This pipeline declares: <code>ucla_cds</code>, <code>work_dir</code>, <code>apptainer_library</code>, <code>apptainer_cache</code>, <code>singularity_library</code>, <code>singularity_cache</code>, <code>base_resource_update</code>, <code>max_cpus</code>, <code>max_memory</code>, <code>min_cpus</code>, <code>min_memory</code>, <code>resource_allocation_profile_tag</code>.</p>
-<p>The tables were checked against the <a href="https://github.com/TheBoutrosLab/pipeline-convert-MSData/tree/1834209b42f79e849eed02904a18f0250664f5ef/config">individual pipeline configuration</a> and the SpectroMesa-DIA settings that select this workflow.</p>
+<p>The tables were checked against the <a href="https://github.com/TheBoutrosLab/pipeline-convert-MSData/tree/v1.2.1/config">individual pipeline configuration</a> and the SpectroMesa-DIA settings that select this workflow.</p>
 <h2 id="related-steps">Related steps</h2>
 <p><a href="../../overview/">Overview</a> · <a href="../../parameters/">Shared parameters</a> · <a href="../../configuration/">Configuring an analysis</a></p>
 <h2 id="references">References</h2>
