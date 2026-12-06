@@ -73,6 +73,8 @@
     </li>
         </ul>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#retention-time-and-spike-in-irt-standards">Retention time and spike-in iRT standards</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#configure-quantitation-and-outputs">Configure quantitation and outputs</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#choose-the-execution-environment">Choose the execution environment</a>
@@ -343,8 +345,28 @@ cp /path/to/SpectroMesa-DIA/config/template.config run.config
 <p class="admonition-title">Protein-group probabilities are not FDR thresholds</p>
 <p>A minimum group probability of <code>0.01</code> is not a 1% FDR cutoff. Keep the meaning of each threshold in mind when changing identification filters or comparing protein-grouping methods.</p>
 </div>
+<h2 id="retention-time-and-spike-in-irt-standards">Retention time and spike-in iRT standards</h2>
+<p>For samples without an iRT kit, use the default settings. EasyPQP selects a reference run and uses peptides shared across acquisitions to align the library’s retention times.</p>
+<p>If you added an iRT kit and want the library on the kit’s scale, include the kit peptide sequences in the target FASTA when preparing your search database. In your <code>run.config</code>, set:</p>
+<pre><code class="language-groovy">params.generate_ProteomicSpectralLibrary.rt_reference = '/project/inputs/kit-irt-reference.tsv'
+</code></pre>
+<p>The TSV has one row per kit precursor with columns <code>modified_peptide</code>, <code>precursor_charge</code>, and <code>irt</code> (the kit’s assigned value). EasyPQP matches these entries to validated identifications and uses the same reference when building each fraction library.</p>
+<p>Example content for <code>kit-irt-reference.tsv</code>, using the precursor charges and normalized retention times from the <a href="https://github.com/OpenMS/OpenMS/blob/v3.6.0/share/OpenMS/CHEMISTRY/irtkit.tsv">OpenMS 3.6.0 example reference</a>. Use the assigned values for the kit you added to your samples.</p>
+<pre><code class="language-tsv">modified_peptide    precursor_charge    irt
+LGGNEQVTR   2   -28.3083
+GAGSSEPVTGLDAK  2   0.2274
+VEATFGVDESNAK   2   13.1078
+YILAGVENSK  2   22.3798
+TPVISGGPYEYR    2   28.9999
+TPVITGAPYEYR    2   33.6311
+DGLDAASYYAPVR   2   43.2819
+ADVTPADFSEWSK   2   54.9690
+GTFIIDPGGVIR    2   71.3819
+GTFIIDPAAVIR    2   86.7152
+</code></pre>
+<p>DIA-NN and OpenSWATH both use the resulting library for quantitation.</p>
 <h2 id="configure-quantitation-and-outputs">Configure quantitation and outputs</h2>
-<p>Set <code>quantitate_ProteomicDIA.quantitation_method = 'OpenSWATH'</code> inside <code>params</code> to select OpenSWATH. Choose retention-time calibration appropriate for your library. The <a href="../pipelines/quantitation/#openswath-workflow">quantitation guide</a> shows a complete example and explains the PyProphet, TRIC, and reporting options.</p>
+<p>Set <code>quantitate_ProteomicDIA.quantitation_method = 'OpenSWATH'</code> inside <code>params</code> to select OpenSWATH. The <a href="../pipelines/quantitation/#openswath-workflow">quantitation guide</a> shows a complete example and explains the PyProphet, TRIC, and reporting options.</p>
 <p>The following DIA-NN settings are already supplied by default and shown in the template. Review them in the quoted <code>'DIA-NN'</code> block inside <code>quantitate_ProteomicDIA</code>:</p>
 <pre><code class="language-groovy">quantitate_ProteomicDIA {
     'DIA-NN' {

@@ -152,7 +152,7 @@
 <li>For fractionated experiments, build a library for each <code>fraction_id</code> across samples, label its rows by fraction, and combine the fraction libraries into one TSV for <a href="../quantitation/">quantitation</a>. OpenSWATH also retains the input fraction ID in single-fraction libraries so its report matches the QC acquisition manifest.</li>
 </ol>
 <h2 id="inputs-and-outputs">Inputs and outputs</h2>
-<p>All inputs are supplied automatically: mzML acquisitions, validated idXML files, and the cohort PSM and peptide reports. The main output is the EasyPQP TSV used by the next step, with a SHA-512 checksum. Optional intermediate files can help investigate a failed library build.</p>
+<p>SpectroMesa-DIA supplies the required inputs automatically: mzML acquisitions, validated idXML files, and the cohort PSM and peptide reports. The main output is the EasyPQP TSV used by the next step, with a SHA-512 checksum. Optional intermediate files can help investigate a failed library build.</p>
 <p>Use the same <code>fraction_id</code> for corresponding fractions across samples. mzML basenames must be unique across the experiment and must not contain extra dots; see <a href="../../inputs/">Preparing inputs</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">The score is selected for you</p>
@@ -171,6 +171,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>rt_reference</code></td>
+<td>Path</td>
+<td>Unset</td>
+<td>Optional kit TSV with <code>modified_peptide</code>, <code>precursor_charge</code>, and <code>irt</code> columns. EasyPQP uses it for every fraction library. When omitted, EasyPQP selects a reference run.</td>
+</tr>
 <tr>
 <td><code>easypqp_score_type</code></td>
 <td>Text</td>
@@ -286,7 +292,7 @@
 </table>
 <h3 id="computing-and-temporary-files">Computing and temporary files</h3>
 <p>The <a href="../../parameters/#computing-and-temporary-files">shared parameter reference</a> describes CPU, memory, work-directory, and container-cache settings. This pipeline declares: <code>work_dir</code>, <code>apptainer_library</code>, <code>apptainer_cache</code>, <code>base_resource_update</code>, <code>resource_allocation_profile_tag</code>, <code>max_cpus</code>, <code>max_memory</code>, <code>min_cpus</code>, <code>min_memory</code>.</p>
-<p>The tables were checked against the <a href="https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/tree/4e9b3b93f2763980df342b649ef0725b7228f88e/config">individual pipeline configuration</a> and the SpectroMesa-DIA settings that select this workflow.</p>
+<p>The tables were checked against the <a href="https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/tree/v1.2.0/config">individual pipeline configuration</a> and the SpectroMesa-DIA settings that select this workflow.</p>
 <h2 id="related-steps">Related steps</h2>
 <p><a href="../../overview/">Overview</a> · <a href="../../parameters/">Shared parameters</a> · <a href="../../configuration/">Configuring an analysis</a></p>
 <h2 id="references">References</h2>
