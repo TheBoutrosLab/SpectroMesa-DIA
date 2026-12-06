@@ -100,9 +100,39 @@ Protein-group export also has a method-specific minimum probability: `proteinpro
 !!! note "Protein-group probabilities are not FDR thresholds"
     A minimum group probability of `0.01` is not a 1% FDR cutoff. Keep the meaning of each threshold in mind when changing identification filters or comparing protein-grouping methods.
 
+## Retention time and spike-in iRT standards
+
+For samples without an iRT kit, use the default settings. EasyPQP selects a reference run and uses peptides shared across acquisitions to align the library’s retention times.
+
+If you added an iRT kit and want the library on the kit’s scale, include the kit peptide sequences in the target FASTA when preparing your search database. In your `run.config`, set:
+
+```groovy
+params.generate_ProteomicSpectralLibrary.rt_reference = '/project/inputs/kit-irt-reference.tsv'
+```
+
+The TSV has one row per kit precursor with columns `modified_peptide`, `precursor_charge`, and `irt` (the kit’s assigned value). EasyPQP matches these entries to validated identifications and uses the same reference when building each fraction library.
+
+Example content for `kit-irt-reference.tsv`, using the precursor charges and normalized retention times from the [OpenMS 3.6.0 example reference](https://github.com/OpenMS/OpenMS/blob/v3.6.0/share/OpenMS/CHEMISTRY/irtkit.tsv). Use the assigned values for the kit you added to your samples.
+
+```tsv
+modified_peptide	precursor_charge	irt
+LGGNEQVTR	2	-28.3083
+GAGSSEPVTGLDAK	2	0.2274
+VEATFGVDESNAK	2	13.1078
+YILAGVENSK	2	22.3798
+TPVISGGPYEYR	2	28.9999
+TPVITGAPYEYR	2	33.6311
+DGLDAASYYAPVR	2	43.2819
+ADVTPADFSEWSK	2	54.9690
+GTFIIDPGGVIR	2	71.3819
+GTFIIDPAAVIR	2	86.7152
+```
+
+DIA-NN and OpenSWATH both use the resulting library for quantitation.
+
 ## Configure quantitation and outputs
 
-Set `quantitate_ProteomicDIA.quantitation_method = 'OpenSWATH'` inside `params` to select OpenSWATH. Choose retention-time calibration appropriate for your library. The [quantitation guide](pipelines/quantitation.md#openswath-workflow) shows a complete example and explains the PyProphet, TRIC, and reporting options.
+Set `quantitate_ProteomicDIA.quantitation_method = 'OpenSWATH'` inside `params` to select OpenSWATH. The [quantitation guide](pipelines/quantitation.md#openswath-workflow) shows a complete example and explains the PyProphet, TRIC, and reporting options.
 
 The following DIA-NN settings are already supplied by default and shown in the template. Review them in the quoted `'DIA-NN'` block inside `quantitate_ProteomicDIA`:
 

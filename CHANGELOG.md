@@ -4,6 +4,10 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 
 ## [Unreleased]
 
+### Added
+
+- Update generate-ProteomicSpectralLibrary to [v1.2.0](https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/releases/tag/v1.2.0) and pass an optional spike-in iRT reference to EasyPQP for library generation ([#47](https://github.com/TheBoutrosLab/SpectroMesa-DIA/issues/47)).
+
 ## [1.7.0] - 2026-12-03
 
 ### Added

@@ -15,7 +15,7 @@
 
 ## Inputs and outputs
 
-All inputs are supplied automatically: mzML acquisitions, validated idXML files, and the cohort PSM and peptide reports. The main output is the EasyPQP TSV used by the next step, with a SHA-512 checksum. Optional intermediate files can help investigate a failed library build.
+SpectroMesa-DIA supplies the required inputs automatically: mzML acquisitions, validated idXML files, and the cohort PSM and peptide reports. The main output is the EasyPQP TSV used by the next step, with a SHA-512 checksum. Optional intermediate files can help investigate a failed library build.
 
 Use the same `fraction_id` for corresponding fractions across samples. mzML basenames must be unique across the experiment and must not contain extra dots; see [Preparing inputs](../inputs.md).
 
@@ -30,6 +30,7 @@ Use the `generate_ProteomicSpectralLibrary` block inside `params` in your run co
 
 | Parameter | Type | Default / supplied value | Meaning |
 | --- | --- | --- | --- |
+| `rt_reference` | Path | Unset | Optional kit TSV with `modified_peptide`, `precursor_charge`, and `irt` columns. EasyPQP uses it for every fraction library. When omitted, EasyPQP selects a reference run. |
 | `easypqp_score_type` | Text | PEP | Meaning of the selected score; use the exact score type required by EasyPQP. Choices: `PEP`, `q-value`. |
 | `save_intermediate_files` | Boolean | false | Publish additional intermediate files for inspection. Final outputs and execution logs are retained independently. |
 
@@ -61,7 +62,7 @@ These defaults record the software environment. When replacing an image, check i
 
 The [shared parameter reference](../parameters.md#computing-and-temporary-files) describes CPU, memory, work-directory, and container-cache settings. This pipeline declares: `work_dir`, `apptainer_library`, `apptainer_cache`, `base_resource_update`, `resource_allocation_profile_tag`, `max_cpus`, `max_memory`, `min_cpus`, `min_memory`.
 
-The tables were checked against the [individual pipeline configuration](https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/tree/4e9b3b93f2763980df342b649ef0725b7228f88e/config) and the SpectroMesa-DIA settings that select this workflow.
+The tables were checked against the [individual pipeline configuration](https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/tree/v1.2.0/config) and the SpectroMesa-DIA settings that select this workflow.
 
 ## Related steps
 

@@ -102,8 +102,7 @@ All entries below belong under `quantitate_ProteomicDIA`. Use the exact case sho
 | Parameter | Default | Purpose |
 | --- | --- | --- |
 | `openswath_ini` | Unset | Base OpenSwathWorkflow INI. Explicit settings in the workflow block override it. |
-| `openswath_calibrants` | Unset | Optional OpenSwathWorkflow transition list. End-to-end spike-in calibration is pending in SpectroMesa-DIA. [Track support](https://github.com/TheBoutrosLab/SpectroMesa-DIA/issues/47). |
-| `openswath_rt_norm` | Unset | Shared RT transformation (.trafoXML), as an alternative to calibrants. Use only if it applies to all runs. |
+| `openswath_rt_norm` | Unset | Shared RT transformation (.trafoXML). Use only if it applies to all runs. |
 | `openswath_windows` | Unset | TSV describing acquisition isolation windows. |
 | `openswath_save_chromatograms` | false | Retain extracted chromatograms (.sqMass) in task work directories. |
 | `openswath_supports_bruker` | false | Enable original Bruker input with a compatible OpenTIMS-enabled image. |
