@@ -232,8 +232,8 @@ nextflow run /path/to/SpectroMesa-DIA/main.nf \
 <pre><code class="language-text">&lt;output_dir&gt;/SpectroMesa-DIA-&lt;version&gt;/&lt;dataset_id&gt;/main_workflow/
 </code></pre>
 <p>Look for the versioned <code>quantitate-ProteomicDIA-*</code> directory for quantitative reports and matrices, and <code>qc-ProteomicDIA-*</code> for QC summaries and plots.</p>
-<p>ProteoVault database assembly is enabled by default. When generated, the database is published one level above the dataset directory:</p>
-<pre><code class="language-text">&lt;output_dir&gt;/SpectroMesa-DIA-&lt;version&gt;/&lt;dataset_id&gt;.proteovault.duckdb
+<p>ProteoVault database assembly is enabled by default. When generated, the database is published beside <code>index.html</code> in the dataset directory.</p>
+<pre><code class="language-text">&lt;output_dir&gt;/SpectroMesa-DIA-&lt;version&gt;/&lt;dataset_id&gt;/&lt;dataset_id&gt;.proteovault.duckdb
 </code></pre>
 <p>You can load the generated DuckDB database into R and analyze the results using <a href="https://github.com/TheBoutrosLab/package-ProteoVaultR">ProteoVaultR</a>.</p>
 <p>Keep the run configuration and logs with your results. Once the analysis is complete, review the QC summaries before interpreting the quantitative comparisons. Retain the work directory if you expect to resume or investigate individual analysis steps.</p>

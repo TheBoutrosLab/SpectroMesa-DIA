@@ -136,8 +136,9 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="understanding-results">Understanding results</h1>
-<p>SpectroMesa-DIA produces quantitative tables, quality-control summaries, and identification results. By default, it also assembles a ProteoVault database that you can explore in R. Start by checking the QC summaries, then choose the quantitative table that matches your analysis question.</p>
-<p>The main output directory is:</p>
+<p>SpectroMesa-DIA produces quantitative tables, quality-control summaries, and identification results. By default, it also assembles a ProteoVault database that you can explore in R.</p>
+<p>Start with <code>&lt;output_dir&gt;/SpectroMesa-DIA-&lt;version&gt;/&lt;dataset_id&gt;/index.html</code>, which brings together analysis summaries, QC plots, and links to the final outputs of each pipeline that ran. The self-contained HTML report opens directly in your browser.</p>
+<p>The analysis files are under <code>main_workflow/</code>.</p>
 <pre><code class="language-text">&lt;output_dir&gt;/SpectroMesa-DIA-&lt;version&gt;/&lt;dataset_id&gt;/main_workflow/
 </code></pre>
 <p>Within it, results are grouped into versioned directories. The <code>*</code> in the paths below stands for the software version recorded in your run.</p>
@@ -171,7 +172,7 @@
 </tr>
 </tbody>
 </table>
-<p>The ProteoVault database is published separately, as shown in <a href="#analyze-the-results-with-proteovaultr">Analyze the results with ProteoVaultR</a>.</p>
+<p>The ProteoVault database is published beside the dashboard. See <a href="#analyze-the-results-with-proteovaultr">Analyze the results with ProteoVaultR</a>.</p>
 <h2 id="quantitation-tables">Quantitation tables</h2>
 <h3 id="choose-a-matrix">Choose a matrix</h3>
 <p>For most protein-level comparisons, start with the <strong>protein-group matrix</strong>. Use precursor or peptide tables when your question requires more detail.</p>
@@ -286,13 +287,13 @@
 <p>The selected protein-grouping method also produces cohort outputs under <code>&lt;dataset_id&gt;/&lt;method&gt;/output/</code> within the validation directory. Use its protein-group results to inspect the assignments underlying your quantitation.</p>
 <h2 id="analyze-the-results-with-proteovaultr">Analyze the results with ProteoVaultR</h2>
 <p>ProteoVault database assembly is enabled by default when ProtLoom is disabled. The generated DuckDB file is located at:</p>
-<pre><code class="language-text">&lt;output_dir&gt;/SpectroMesa-DIA-&lt;version&gt;/&lt;dataset_id&gt;.proteovault.duckdb
+<pre><code class="language-text">&lt;output_dir&gt;/SpectroMesa-DIA-&lt;version&gt;/&lt;dataset_id&gt;/&lt;dataset_id&gt;.proteovault.duckdb
 </code></pre>
 <p>The database brings together the imported quantitative measurements, protein sequences, and QC summaries. <a href="https://github.com/TheBoutrosLab/package-ProteoVaultR">ProteoVaultR</a> provides read-only access from R, with functions for querying results, extracting matrices, plotting QC, and preparing downstream analyses. Follow its repository instructions to install the package, then open your database:</p>
 <pre><code class="language-r">library(ProteoVaultR)
 
 vault &lt;- open_vault(
-    path = &quot;/project/results/SpectroMesa-DIA-&lt;version&gt;/human_dia_cohort.proteovault.duckdb&quot;
+    path = &quot;/project/results/SpectroMesa-DIA-&lt;version&gt;/human_dia_cohort/human_dia_cohort.proteovault.duckdb&quot;
 )
 
 vault_info(vault)

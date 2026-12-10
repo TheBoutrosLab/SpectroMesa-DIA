@@ -138,8 +138,8 @@
 </ol>
 <p>Database creation follows QC for DIA-NN and OpenSWATH when ProtLoom is disabled. The OpenSWATH importer preserves each sample/fraction/precursor measurement and stores protein-group quantities at the sample level.</p>
 <h2 id="inputs-and-outputs">Inputs and outputs</h2>
-<p>SpectroMesa-DIA supplies all inputs automatically. The published database is:</p>
-<pre><code class="language-text">&lt;output_dir&gt;/SpectroMesa-DIA-&lt;version&gt;/&lt;dataset_id&gt;.proteovault.duckdb
+<p>SpectroMesa-DIA supplies all inputs automatically. The database is published beside <code>index.html</code> in the dataset directory.</p>
+<pre><code class="language-text">&lt;output_dir&gt;/SpectroMesa-DIA-&lt;version&gt;/&lt;dataset_id&gt;/&lt;dataset_id&gt;.proteovault.duckdb
 </code></pre>
 <p>You can import and analyze this DuckDB database in R with <a href="https://github.com/TheBoutrosLab/package-ProteoVaultR">ProteoVaultR</a>. See <a href="../../results/">Understanding results</a> for the database's place among the analysis outputs.</p>
 <h2 id="parameter-reference">Parameter reference</h2>
