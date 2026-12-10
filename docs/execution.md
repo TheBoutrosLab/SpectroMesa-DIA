@@ -138,10 +138,10 @@ The main analysis outputs are under:
 
 Look for the versioned `quantitate-ProteomicDIA-*` directory for quantitative reports and matrices, and `qc-ProteomicDIA-*` for QC summaries and plots.
 
-ProteoVault database assembly is enabled by default. When generated, the database is published one level above the dataset directory:
+ProteoVault database assembly is enabled by default. When generated, the database is published beside `index.html` in the dataset directory.
 
 ```text
-<output_dir>/SpectroMesa-DIA-<version>/<dataset_id>.proteovault.duckdb
+<output_dir>/SpectroMesa-DIA-<version>/<dataset_id>/<dataset_id>.proteovault.duckdb
 ```
 
 You can load the generated DuckDB database into R and analyze the results using [ProteoVaultR](https://github.com/TheBoutrosLab/package-ProteoVaultR).

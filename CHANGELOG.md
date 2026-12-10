@@ -4,6 +4,14 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 
 ## [Unreleased]
 
+### Added
+
+- Add an offline Quarto results dashboard with quantitation summaries, selected QC plots, links to published outputs, run parameters, and child pipeline resource usage.
+
+### Changed
+
+- Publish the ProteoVault database beside `index.html` in the dataset output directory.
+
 ## [1.8.0] - 2026-12-05
 
 ### Added

@@ -57,6 +57,14 @@ child_profile:
   type: 'String'
   required: true
   help: 'Nextflow profile for each component pipeline'
+dashboard_python_version:
+  type: 'String'
+  required: false
+  help: 'Jupyter SciPy image tag used for dashboard data preparation'
+dashboard_quarto_version:
+  type: 'String'
+  required: false
+  help: 'Quarto image tag used to render the dashboard'
 run_proteovault:
   type: 'Bool'
   required: false
