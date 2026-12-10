@@ -4,6 +4,8 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-10
+
 ### Added
 
 - Add an offline Quarto results dashboard with quantitation summaries, selected QC plots, links to published outputs, run parameters, and child pipeline resource usage.
@@ -191,4 +193,5 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 [1.6.4]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.6.3...v1.6.4
 [1.7.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.6.4...v1.7.0
 [1.8.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.7.0...v1.8.0
-[unreleased]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.8.0...HEAD
+[1.9.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.8.0...v1.9.0
+[unreleased]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.9.0...HEAD
