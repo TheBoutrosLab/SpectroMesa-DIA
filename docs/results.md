@@ -1,8 +1,10 @@
 # Understanding results
 
-SpectroMesa-DIA produces quantitative tables, quality-control summaries, and identification results. By default, it also assembles a ProteoVault database that you can explore in R. Start by checking the QC summaries, then choose the quantitative table that matches your analysis question.
+SpectroMesa-DIA produces quantitative tables, quality-control summaries, and identification results. By default, it also assembles a ProteoVault database that you can explore in R.
 
-The main output directory is:
+Start with `<output_dir>/SpectroMesa-DIA-<version>/<dataset_id>/index.html`, which brings together analysis summaries, QC plots, and links to the final outputs of each pipeline that ran. The self-contained HTML report opens directly in your browser.
+
+The analysis files are under `main_workflow/`.
 
 ```text
 <output_dir>/SpectroMesa-DIA-<version>/<dataset_id>/main_workflow/
@@ -18,7 +20,7 @@ Within it, results are grouped into versioned directories. The `*` in the paths 
 | Validated identifications and protein groups | `validate-ProteomicPSM-*/` |
 | Original search results | `search-ProteomicDIA-*/` |
 
-The ProteoVault database is published separately, as shown in [Analyze the results with ProteoVaultR](#analyze-the-results-with-proteovaultr).
+The ProteoVault database is published beside the dashboard. See [Analyze the results with ProteoVaultR](#analyze-the-results-with-proteovaultr).
 
 ## Quantitation tables
 
@@ -107,7 +109,7 @@ The selected protein-grouping method also produces cohort outputs under `<datase
 ProteoVault database assembly is enabled by default when ProtLoom is disabled. The generated DuckDB file is located at:
 
 ```text
-<output_dir>/SpectroMesa-DIA-<version>/<dataset_id>.proteovault.duckdb
+<output_dir>/SpectroMesa-DIA-<version>/<dataset_id>/<dataset_id>.proteovault.duckdb
 ```
 
 The database brings together the imported quantitative measurements, protein sequences, and QC summaries. [ProteoVaultR](https://github.com/TheBoutrosLab/package-ProteoVaultR) provides read-only access from R, with functions for querying results, extracting matrices, plotting QC, and preparing downstream analyses. Follow its repository instructions to install the package, then open your database:
@@ -116,7 +118,7 @@ The database brings together the imported quantitative measurements, protein seq
 library(ProteoVaultR)
 
 vault <- open_vault(
-    path = "/project/results/SpectroMesa-DIA-<version>/human_dia_cohort.proteovault.duckdb"
+    path = "/project/results/SpectroMesa-DIA-<version>/human_dia_cohort/human_dia_cohort.proteovault.duckdb"
 )
 
 vault_info(vault)

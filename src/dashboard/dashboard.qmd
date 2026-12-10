@@ -1,0 +1,251 @@
+---
+title: SpectroMesa-DIA
+format:
+  dashboard:
+    theme: theme.scss
+    embed-resources: true
+    scrolling: true
+    include-in-header: header.html
+    include-after-body: dashboard-data.html
+---
+
+# Overview {#overview}
+
+## Run {.flow .overview-summary}
+
+::: {.card expandable="false"}
+<div>
+<div id="run-summary"></div>
+<div class="run-metrics" id="run-metrics"></div>
+</div>
+:::
+
+## Results {height=390}
+
+::: {.card title="Identifications and quantitation by sample"}
+<label>Metric <select id="overview-metric" class="form-select"></select></label>
+<div id="sample-counts" class="chart"></div>
+:::
+
+::: {.card title="Detection across samples"}
+<div id="detection" class="chart"></div>
+<p id="coverage-caption" class="small text-secondary"></p>
+:::
+
+## Downloads {.flow}
+
+::: {.card title="Download primary results" expandable="false"}
+<div>
+<ul id="primary-results" aria-label="Primary result files"></ul>
+</div>
+:::
+
+# Quality control {#quality-control}
+
+## QC plots {.flow .qc-grid}
+
+::: {.card title="Acquisition duration"}
+<div id="qc-duration" class="chart qc-chart"></div>
+```{=html}
+<details class="qc-info" name="qc-metric-info">
+  <summary aria-label="About acquisition duration"><i class="bi bi-info-circle" aria-hidden="true"></i></summary>
+  <div class="qc-info-panel"><p>Time in minutes between the first and last recorded spectra in each acquisition.</p></div>
+</details>
+```
+:::
+
+::: {.card title="Total ion current"}
+<div id="qc-tic" class="chart qc-chart"></div>
+```{=html}
+<details class="qc-info" name="qc-metric-info">
+  <summary aria-label="About total ion current"><i class="bi bi-info-circle" aria-hidden="true"></i></summary>
+  <div class="qc-info-panel"><p>Sum of all peak intensities in each spectrum. The distribution includes spectra from every MS level.</p></div>
+</details>
+```
+:::
+
+::: {.card title="MS1 scan rate"}
+<div id="qc-ms1-rate" class="chart qc-chart"></div>
+```{=html}
+<details class="qc-info" name="qc-metric-info">
+  <summary aria-label="About MS1 scan rate"><i class="bi bi-info-circle" aria-hidden="true"></i></summary>
+  <div class="qc-info-panel"><p>Number of MS1 survey scans divided by the acquisition duration in seconds.</p></div>
+</details>
+```
+:::
+
+::: {.card title="MS2 scan rate"}
+<div id="qc-ms2-rate" class="chart qc-chart"></div>
+```{=html}
+<details class="qc-info" name="qc-metric-info">
+  <summary aria-label="About MS2 scan rate"><i class="bi bi-info-circle" aria-hidden="true"></i></summary>
+  <div class="qc-info-panel"><p>Number of MS2 fragment scans divided by the acquisition duration in seconds.</p></div>
+</details>
+```
+:::
+
+::: {.card title="Candidate PSM count"}
+<div id="qc-candidate-psms" class="chart qc-chart"></div>
+```{=html}
+<details class="qc-info" name="qc-metric-info">
+  <summary aria-label="About candidate PSM count"><i class="bi bi-info-circle" aria-hidden="true"></i></summary>
+  <div class="qc-info-panel"><p>All peptide–spectrum matches reported by the search engine before validation. A spectrum can have several candidates.</p></div>
+</details>
+```
+:::
+
+::: {.card title="Search score"}
+<div id="qc-score" class="chart qc-chart"></div>
+```{=html}
+<details class="qc-info" name="qc-metric-info">
+  <summary aria-label="About search score"><i class="bi bi-info-circle" aria-hidden="true"></i></summary>
+  <div class="qc-info-panel"><p>Search engine scores for the top-ranked matches, including target and decoy hits.</p></div>
+</details>
+```
+:::
+
+::: {.card title="Precursor charge counts"}
+<div id="qc-charge" class="chart qc-chart"></div>
+```{=html}
+<details class="qc-info" name="qc-metric-info">
+  <summary aria-label="About precursor charge counts"><i class="bi bi-info-circle" aria-hidden="true"></i></summary>
+  <div class="qc-info-panel"><p>Top-ranked search hits with a known precursor charge, grouped by charge state.</p></div>
+</details>
+```
+:::
+
+::: {.card title="Cleavage specificity"}
+<div id="qc-cleavage" class="chart qc-chart"></div>
+```{=html}
+<details class="qc-info" name="qc-metric-info">
+  <summary aria-label="About cleavage specificity"><i class="bi bi-info-circle" aria-hidden="true"></i></summary>
+  <div class="qc-info-panel"><p>MSBooster matches grouped by how many peptide ends follow the enzyme’s cleavage rules. Fully specific means both ends, semi-specific means one, and non-specific means neither.</p></div>
+</details>
+```
+:::
+
+::: {.card title="Missed cleavages"}
+<div id="qc-missed-cleavages" class="chart qc-chart"></div>
+```{=html}
+<details class="qc-info" name="qc-metric-info">
+  <summary aria-label="About missed cleavages"><i class="bi bi-info-circle" aria-hidden="true"></i></summary>
+  <div class="qc-info-panel"><p>MSBooster peptide–spectrum matches grouped by the number of enzyme cleavage sites left uncut within the peptide. The bars show counts for 0, 1, or 2 or more missed sites.</p></div>
+</details>
+```
+:::
+
+::: {.card title="Retention time error"}
+<div id="qc-delta-rt" class="chart qc-chart"></div>
+```{=html}
+<details class="qc-info" name="qc-metric-info">
+  <summary aria-label="About retention time error"><i class="bi bi-info-circle" aria-hidden="true"></i></summary>
+  <div class="qc-info-panel"><p>Absolute difference between observed and predicted retention times after LOESS calibration, in minutes. The distribution includes target matches.</p></div>
+</details>
+```
+:::
+
+::: {.card title="Precursor mass error"}
+<div id="qc-delta-mass" class="chart qc-chart"></div>
+```{=html}
+<details class="qc-info" name="qc-metric-info">
+  <summary aria-label="About precursor mass error"><i class="bi bi-info-circle" aria-hidden="true"></i></summary>
+  <div class="qc-info-panel"><p>Signed difference between observed and theoretical precursor mass, in parts per million, for target matches. Zero indicates agreement.</p></div>
+</details>
+```
+:::
+
+::: {.card title="Spectral entropy similarity"}
+<div id="qc-entropy" class="chart qc-chart"></div>
+```{=html}
+<details class="qc-info" name="qc-metric-info">
+  <summary aria-label="About spectral entropy similarity"><i class="bi bi-info-circle" aria-hidden="true"></i></summary>
+  <div class="qc-info-panel"><p>Unweighted similarity between observed and predicted spectra for target matches. Values closer to 1 indicate closer agreement.</p></div>
+</details>
+```
+:::
+
+## Acquisition {.flow .ms1-row}
+
+::: {.card title="MS1 landscape"}
+<div class="report-controls">
+<label>Sample <select id="qc-sample" class="form-select"></select></label>
+<label>Fraction <select id="qc-fraction" class="form-select"></select></label>
+<div id="qc-actions"></div>
+</div>
+<div id="acquisition-file" class="small text-secondary"></div>
+<div id="landscape-preview"></div>
+:::
+
+# Files {#files}
+
+## Files {.flow .file-browser-row}
+
+::: {.card title="Final outputs"}
+```{=html}
+<div id="file-browser">
+  <nav id="file-stages" aria-label="File stages"></nav>
+  <div id="file-results">
+    <div class="file-toolbar">
+      <div class="file-scope">
+        <h2 id="file-stage-title"></h2>
+        <p id="file-count" role="status"></p>
+      </div>
+      <input id="file-search" class="form-control" type="search" aria-label="Filter files by name or path" placeholder="Filter by name or path">
+    </div>
+    <ul id="file-inventory" aria-label="Published results"></ul>
+    <div id="file-empty" hidden></div>
+    <nav class="file-pagination" id="file-pagination" aria-label="Files pagination" hidden>
+      <ul class="pagination pagination-sm"></ul>
+    </nav>
+  </div>
+</div>
+```
+:::
+
+# Resource usage {#resource-usage}
+
+## Usage {.flow .resources-row}
+
+::: {.card expandable="false"}
+```{=html}
+<div>
+  <div id="resource-controls" class="report-controls" hidden>
+    <label>Stage <select id="resource-stage" class="form-select"></select></label>
+  </div>
+  <div class="resource-grid">
+    <section>
+      <h2>CPU usage</h2>
+      <div class="resource-plot"><div id="resource-cpu" class="chart resource-chart"></div></div>
+    </section>
+    <section>
+      <h2>Peak memory</h2>
+      <div class="resource-plot"><div id="resource-memory" class="chart resource-chart"></div></div>
+    </section>
+    <section>
+      <h2>Runtime</h2>
+      <div class="resource-plot"><div id="resource-time" class="chart resource-chart"></div></div>
+    </section>
+    <section>
+      <h2>Task I/O</h2>
+      <div class="resource-plot"><div id="resource-io" class="chart resource-chart"></div></div>
+    </section>
+  </div>
+</div>
+```
+:::
+
+# Run parameters {#run-parameters}
+
+## Parameters {.flow .parameters-row}
+
+::: {.card title="Resolved run parameters" expandable="false"}
+```{=html}
+<div>
+  <div class="parameters-actions">
+    <a id="download-parameters" class="btn btn-outline-primary btn-sm" download="params.json" hidden>Download params.json</a>
+  </div>
+  <pre id="parameters-json" aria-label="Run parameters JSON" tabindex="0" hidden><code id="parameters-content"></code></pre>
+  <p id="parameters-unavailable" class="text-secondary" hidden>Run parameters are unavailable.</p>
+</div>
+```
+:::

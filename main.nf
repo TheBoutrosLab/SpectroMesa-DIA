@@ -18,6 +18,8 @@ include { call_quantitate_dia } from './module/call_quantitate_dia.nf'
 include { create_qc_inputs } from './module/create_qc_inputs.nf'
 include { call_qc_dia } from './module/call_qc_dia.nf'
 include { build_proteovault } from './module/build_proteovault.nf'
+include { prepare_dashboard } from './module/prepare_dashboard.nf'
+include { render_dashboard } from './module/render_dashboard.nf'
 
 // Keep one record per acquisition; a sample may have multiple fractions.
 def readAcquisitionCsv(String inputCsv) {
@@ -222,6 +224,7 @@ workflow {
         }
     call_qc_dia(qcInput)
 
+    vaultName = Channel.value('')
     if (params.run_proteovault && !params.validate_ProteomicPSM.run_protloom) {
         build_proteovault(
             call_search_dia.out.result.map { records, dir -> dir },
@@ -232,5 +235,26 @@ workflow {
             create_quantitation_csv.out.input.map { inputCsv, libraryTsv -> inputCsv },
             database
         )
+        vaultName = build_proteovault.out.database.map { it.name }.first()
     }
+
+    reportStages = call_convert_msdata.out.result.map { records, directory -> directory }
+        .mix(
+            call_reconstruct_msms.out.result.map { records, directory -> directory },
+            call_search_dia.out.result.map { records, directory -> directory },
+            call_validate_psm.out.result.map { records, directory -> directory },
+            call_spectral_library.out.result.map { records, fractionated, directory -> directory }
+        )
+        .toList().map { paths -> paths.sort { it.name } }
+    prepare_dashboard(
+        file(params.input_csv),
+        file("${params.log_output_dir}/nextflow-log/params.json", checkIfExists: true),
+        file("${params.log_output_dir}/nextflow-log/trace.txt"),
+        create_library_csv.out.input.map { records, ids, mzml, psm, peptides -> peptides }.first(),
+        call_quantitate_dia.out.result.first(),
+        call_qc_dia.out.result.first(),
+        reportStages,
+        vaultName
+    )
+    render_dashboard(prepare_dashboard.out.data)
 }

@@ -12,10 +12,10 @@ Database creation follows QC for DIA-NN and OpenSWATH when ProtLoom is disabled.
 
 ## Inputs and outputs
 
-SpectroMesa-DIA supplies all inputs automatically. The published database is:
+SpectroMesa-DIA supplies all inputs automatically. The database is published beside `index.html` in the dataset directory.
 
 ```text
-<output_dir>/SpectroMesa-DIA-<version>/<dataset_id>.proteovault.duckdb
+<output_dir>/SpectroMesa-DIA-<version>/<dataset_id>/<dataset_id>.proteovault.duckdb
 ```
 
 You can import and analyze this DuckDB database in R with [ProteoVaultR](https://github.com/TheBoutrosLab/package-ProteoVaultR). See [Understanding results](../results.md) for the database's place among the analysis outputs.
