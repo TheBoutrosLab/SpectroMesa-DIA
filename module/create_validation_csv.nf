@@ -8,12 +8,15 @@ process create_validation_csv {
         tuple val(records), path('validation.csv'), path('validation-mzml.csv'), emit: input
 
     script:
+        def ddaSearch = searchDir.name.startsWith('search-ProteomicMSMS-')
         def ids = records.collect { it }.unique { it[0] }.collect { sample, fraction, mzml, annotation, scan ->
-            def run = sample
-            def id = "${searchDir}/${params.dataset_id}/output/MSFragger/${run}_MSFragger.idXML"
+            def directory = ddaSearch ?
+                "${searchDir}/${sample}/OpenMS-${params.search_ProteomicMSMS.openms_version}/output" :
+                "${searchDir}/${params.dataset_id}/output/MSFragger"
+            def id = "${directory}/${sample}_MSFragger.idXML"
             """
             test -f '${id}' || { echo 'Missing search idXML: ${id}' >&2; exit 1; }
-            printf '%s,%s,%s\\n' '${run}' 'MSFragger' "\$(realpath '${id}')" >> validation.csv
+            printf '%s,%s,%s\\n' '${sample}' 'MSFragger' "\$(realpath '${id}')" >> validation.csv
             """.stripIndent()
         }.join('\n')
         def mzmlRows = records.collect { sample, fraction, mzml, annotation, scan ->

@@ -4,6 +4,17 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 
 ## [Unreleased]
 
+### Added
+
+- Search diaTracer-reconstructed spectra in DDA mode through search-ProteomicMSMS [v1.1.4](https://github.com/TheBoutrosLab/pipeline-search-ProteomicMSMS/releases/tag/v1.1.4) and pass the searched mzML to validation and spectral library generation ([#55](https://github.com/TheBoutrosLab/SpectroMesa-DIA/issues/55)).
+
+### Changed
+
+- Recover missing precursor ion mobility in MSFragger idXML from the searched mzML for EasyPQP ([#60](https://github.com/TheBoutrosLab/SpectroMesa-DIA/issues/60)).
+- Update generate-ProteomicSpectralLibrary to [v1.2.1](https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/releases/tag/v1.2.1) so EasyPQP selects the LOWESS smoothing fraction for retention-time alignment by cross-validation ([#61](https://github.com/TheBoutrosLab/SpectroMesa-DIA/issues/61)).
+- Pin qc-ProteomicDIA to [v1.3.3](https://github.com/TheBoutrosLab/pipeline-qc-ProteomicDIA/releases/tag/v1.3.3) for streamed Bruker acquisition QC and configurable MS1 figure sampling.
+- Reduce the initial memory request for `extract_MS1_matrix` from 8 GB to 2 GB in the `pines` and `boutroslab_aws` profiles.
+
 ## [1.9.0] - 2026-12-10
 
 ### Added

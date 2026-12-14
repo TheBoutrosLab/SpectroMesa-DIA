@@ -27,6 +27,12 @@ STAGE_OUTPUTS = {
         ("*/output/MSFragger/*.pepXML", "MSFragger search results"),
         ("*/output/MSFragger/*.pin", "MSFragger PIN"),
     ),
+    "search-ProteomicMSMS-": (
+        ("*/OpenMS-*/output/*_MSFragger.idXML", "Sample search identifications"),
+        ("*/OpenMS-*/output/*.mzTab", "Search identifications (mzTab)"),
+        ("*/OpenMS-*/output/per_fraction/MSFragger/*.pepXML", "MSFragger search results"),
+        ("*/OpenMS-*/output/per_fraction/MSFragger/*.idXML", "Fraction search identifications"),
+    ),
     "validate-ProteomicPSM-": (
         ("*/OpenMS-*/output/*_filter.idXML", "Filtered identifications"),
         ("*/OpenMS-*/output/*_filter.mzTab", "Filtered identifications (mzTab)"),

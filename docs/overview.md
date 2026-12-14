@@ -18,7 +18,7 @@ For file inputs, **ProteoWizard msconvert** produces mzML for downstream analysi
 
 ### Peptide identification
 
-**MSFragger** searches the prepared spectra against a target-decoy protein sequence database to generate candidate peptide-spectrum matches (PSMs). Its DIA search capabilities support identification from complex DIA spectra, while the Bruker route supplies spectra reconstructed by diaTracer. These candidate identifications are then evaluated by the validation stage. [5](#ref-5), [6](#ref-6)
+**MSFragger** searches prepared spectra against a target-decoy protein sequence database and sends candidate peptide-spectrum matches (PSMs) to validation. Direct DIA mzML uses MSFragger's DIA search. Bruker spectra reconstructed by diaTracer use [DDA search through search-ProteomicMSMS](pipelines/search.md#dda-search-for-diatracer-spectra). [5](#ref-5), [6](#ref-6)
 
 ### Identification validation and protein inference
 

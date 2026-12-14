@@ -99,6 +99,10 @@ search_ProteomicDIA:
   type: 'Namespace'
   required: true
   help: 'Search pipeline parameters'
+search_ProteomicMSMS:
+  type: 'Namespace'
+  required: true
+  help: 'DDA search parameters for reconstructed diaTracer spectra'
 validate_ProteomicPSM:
   type: 'Namespace'
   required: true

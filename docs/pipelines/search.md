@@ -1,12 +1,12 @@
 # Database search
 
-**MSFragger-DIA** searches each mzML acquisition against the target-decoy FASTA. It identifies candidate peptide-spectrum matches (PSMs), which are scored and filtered in the [validation step](validation.md).
+**MSFragger-DIA** searches direct DIA mzML acquisitions against the target-decoy FASTA. **search-ProteomicMSMS** searches diaTracer-reconstructed spectra with [MSFragger in DDA mode](#dda-search-for-diatracer-spectra). Both routes pass peptide-spectrum matches (PSMs) to the [validation step](validation.md).
 
-![Database search workflow](flowcharts/search.svg)
+## How direct DIA search works
 
-[Open the original flowchart at full size](flowcharts/search.svg).
+![Direct DIA search workflow](flowcharts/search.svg)
 
-## How it works
+[Open the direct DIA search flowchart at full size](flowcharts/search.svg).
 
 1. Write a native MSFragger parameter file from your search settings.
 2. Search each acquisition or fraction independently, producing pepXML and PIN results.
@@ -19,7 +19,7 @@ The search retains candidate matches for statistical validation. A search hit is
 
 Inputs are the prepared mzML files, your target-decoy FASTA, and the separately obtained MSFragger JAR. SpectroMesa-DIA supplies all three from earlier steps and the shared configuration.
 
-Outputs include per-acquisition pepXML and PIN files and one combined idXML per sample. These provide the identification evidence for MSBooster and Percolator.
+Direct DIA search outputs per-acquisition pepXML and PIN files. The diaTracer search outputs per-acquisition pepXML files. Both routes produce one combined idXML per sample for MSBooster and Percolator.
 
 !!! important "Sample names define the validation unit"
     Fractions with the same `sample_name` are combined before sample-level FDR estimation. Give technical replicates distinct sample names when you want separate validation and quantitation columns. See [Preparing inputs](../inputs.md).
@@ -30,7 +30,31 @@ Mass tolerances below are expressed in ppm by default. Review digestion and modi
 
 The tables show SpectroMesa-DIA defaults. One explicit template override is worth checking: `use_topN_peaks` is **150 in the supplied run template**, while the underlying default is **1000**. A run made from that template therefore uses 150 unless you change it.
 
-## Parameter reference
+## DDA search for diaTracer spectra
+
+In Bruker diaPASEF data, [diaTracer](reconstruction.md) uses ion mobility to distinguish precursors that elute at the same time. It pairs a precursor with fragments that have similar ion mobility and whose signals rise and fall with it over time. Each resulting pseudo-MS/MS spectrum has an assigned precursor m/z and charge, so MSFragger can search it in DDA mode.
+
+The QC step currently supports only MSFragger. To adjust the search settings, use the `MSFraggerAdapter` block under `search_ProteomicMSMS`. The example below sets the precursor mass tolerance. See the [search configuration template](https://github.com/TheBoutrosLab/pipeline-search-ProteomicMSMS/blob/v1.1.4/config/template.config) for more options.
+
+```groovy
+params {
+    search_ProteomicMSMS {
+        reindex_mzml = true
+        MSFraggerAdapter {
+            tolerance {
+                precursor_mass_tolerance_lower = 20.0
+                precursor_mass_tolerance_upper = 20.0
+            }
+        }
+    }
+}
+```
+
+SpectroMesa-DIA automatically passes your FASTA, decoy marker, MSFragger JAR, and sample list to the search pipeline.
+
+MSFragger, PSM validation, and EasyPQP all use the same reconstructed mzML files so that scan IDs match across steps. With `reindex_mzml = true` (the default), all three use the updated scan IDs. DIA-NN quantifies peptides directly from the original Bruker `.d` files.
+
+## Direct DIA search parameters
 
 Use the `search_ProteomicDIA` block inside `params` in your run configuration. Names beginning with `MSFragger.` belong inside its nested `MSFragger` block. Values below describe this step as used by SpectroMesa-DIA. Settings marked automatically supplied do not need to be repeated.
 

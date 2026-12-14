@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1850" height="780" viewBox="0 0 1850 780" role="img" aria-labelledby="figure-title figure-description">
   <title id="figure-title">Proteomic DIA pipeline workflow</title>
-  <desc id="figure-description">MS data files are converted to mzML before search, while Bruker .d acquisitions bypass conversion and are reconstructed by diaTracer. Converted mzML or original Bruker .d and the library feed the selected quantitation engine. Quality control summarizes the results, and ProteoVault builds a database for runs with supported protein grouping. A target-decoy FASTA feeds search and validation.</desc>
+  <desc id="figure-description">MS data files are converted to mzML for DIA search through search-ProteomicDIA. Bruker .d acquisitions are reconstructed by diaTracer for DDA search through search-ProteomicMSMS. Converted mzML or original Bruker .d and the library feed the selected quantitation engine. Quality control summarizes the results, and ProteoVault builds a database for runs with supported protein grouping. A target-decoy FASTA feeds search and validation.</desc>
   <defs>
     <style>
       text { font-family: Arial, Helvetica, sans-serif; fill: #183044; }
@@ -43,10 +43,12 @@
 
   <rect x="400" y="260" width="300" height="170" rx="16" class="card"/>
   <rect x="400" y="260" width="300" height="9" rx="4" fill="#3174a4"/>
-  <text x="422" y="307" class="name">Search</text>
-  <text x="422" y="338" class="tool">search-ProteomicDIA</text>
-  <text x="422" y="373" class="small">MSFragger</text>
-  <text x="422" y="400" class="small">mzML → idXML</text>
+  <text x="422" y="294" class="name">MSFragger DIA search</text>
+  <text x="422" y="320" class="tool">search-ProteomicDIA</text>
+
+  <path d="M422 345 H678" stroke="#c4d4dc"/>
+  <text x="422" y="384" class="name">MSFragger DDA search</text>
+  <text x="422" y="410" class="tool">search-ProteomicMSMS</text>
 
   <rect x="750" y="260" width="300" height="170" rx="16" class="card"/>
   <rect x="750" y="260" width="300" height="9" rx="4" fill="#775ca6"/>
@@ -69,10 +71,10 @@
   <text x="1472" y="373" class="small">DIA-NN or OpenSWATH</text>
   <text x="1472" y="400" class="small">converted mzML / .d + library</text>
 
-  <path d="M350 345 H390" class="arrow"/>
-  <text x="354" y="330" class="handoff">mzML</text>
-  <path d="M700 345 H740" class="arrow"/>
-  <text x="707" y="330" class="handoff">idXML</text>
+  <path d="M350 390 H390" class="arrow"/>
+  <text x="354" y="375" class="handoff">mzML</text>
+  <path d="M700 300 H718 V390 H700" class="arrow" style="marker-end:none"/>
+  <path d="M718 345 H740" class="arrow"/>
   <path d="M1050 345 H1090" class="arrow"/>
   <text x="1055" y="313" class="handoff">idXML +</text>
   <text x="1055" y="329" class="handoff">TSVs</text>
@@ -82,7 +84,7 @@
   <rect x="50" y="505" width="650" height="97" rx="16" class="card"/>
   <rect x="50" y="505" width="9" height="97" rx="4" fill="#159a89"/>
   <text x="78" y="544" class="name">Target-decoy database</text>
-  <text x="78" y="573" class="tool">FASTA for search and PSM validation</text>
+  <text x="78" y="573" class="tool">FASTA for both search routes and PSM validation</text>
   <path d="M500 505 V440" class="input"/>
   <path d="M600 505 V462 H900 V440" class="input"/>
 

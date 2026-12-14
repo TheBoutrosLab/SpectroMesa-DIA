@@ -3,6 +3,7 @@ const stageNames = [
   ["convert-MSData-", "Data conversion"],
   ["reconstruct-ProteomicMSMS-", "MS/MS reconstruction"],
   ["search-ProteomicDIA-", "Database search"],
+  ["search-ProteomicMSMS-", "Database search"],
   ["validate-ProteomicPSM-", "PSM validation"],
   ["generate-ProteomicSpectralLibrary-", "Spectral library"],
   ["quantitate-ProteomicDIA-", "Quantitation"],

@@ -21,6 +21,7 @@ STAGE_PROCESSES = {
     "convert-MSData-": "call_convert_msdata",
     "reconstruct-ProteomicMSMS-": "call_reconstruct_msms",
     "search-ProteomicDIA-": "call_search_dia",
+    "search-ProteomicMSMS-": "call_search_msms",
     "validate-ProteomicPSM-": "call_validate_psm",
     "generate-ProteomicSpectralLibrary-": "call_spectral_library",
     "quantitate-ProteomicDIA-": "call_quantitate_dia",

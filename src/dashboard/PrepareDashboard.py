@@ -98,13 +98,23 @@ def search_peptide_count(
     acquisitions: list[Acquisition],
 ) -> int | None:
     """Count distinct unmodified sequences from all reported MSFragger hits."""
-    search_dirs = [root for root in stages if root.name.startswith("search-ProteomicDIA-")]
+    search_dirs = [
+        root for root in stages
+        if root.name.startswith(("search-ProteomicDIA-", "search-ProteomicMSMS-"))
+    ]
     if len(search_dirs) != 1:
         return None
-    output = search_dirs[0] / dataset / "output" / "MSFragger"
+    root = search_dirs[0]
     samples = {row["sample"] for row in acquisitions}
-    reports = [output / f"{sample}_MSFragger.idXML" for sample in sorted(samples)]
-    if not reports or not all(path.is_file() for path in reports):
+    if root.name.startswith("search-ProteomicMSMS-"):
+        reports = [
+            path for sample in sorted(samples)
+            for path in (root / sample).glob(f"OpenMS-*/output/{sample}_MSFragger.idXML")
+        ]
+    else:
+        output = root / dataset / "output" / "MSFragger"
+        reports = [output / f"{sample}_MSFragger.idXML" for sample in sorted(samples)]
+    if not reports or len(reports) != len(samples) or not all(path.is_file() for path in reports):
         return None
 
     sequences = set()

@@ -92,6 +92,10 @@
                 "max": "4 GB"
             }
         },
+        "call_search_msms": {
+            "cpus": {"min": 2, "fraction": 1.0, "max": 2},
+            "memory": {"min": "4 GB", "fraction": 1.0, "max": "4 GB"}
+        },
         "call_validate_psm": {
             "cpus": {
                 "min": 2,

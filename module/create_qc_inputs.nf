@@ -26,9 +26,8 @@ def qcAcquisitionCommands(def record, def acquisition, def validationDir, def fe
 }
 
 /** Commands for one sample's merged search and filtered identification files. */
-def qcSampleCommands(def sample, def searchDir, def validationDir, def dataset,
+def qcSampleCommands(def sample, def validationDir,
                      def useProtLoom, def protloomVersion, def openmsVersion, def featureRoute) {
-    def searchId = "${searchDir}/${dataset}/output/MSFragger/${sample}_MSFragger.idXML"
     def filteredId = useProtLoom ?
         "${validationDir}/${sample}/ProtLoom-${protloomVersion}/output/${sample}_ProtLoom_filter.idXML" :
         "${validationDir}/${sample}/OpenMS-${openmsVersion}/output/${sample}_MSFragger_filter.idXML"
@@ -54,9 +53,7 @@ def qcSampleCommands(def sample, def searchDir, def validationDir, def dataset,
     }
 
     """
-        test -f '${searchId}' || { echo 'Missing search idXML: ${searchId}' >&2; exit 1; }
         test -f '${filteredId}' || { echo 'Missing filtered idXML: ${filteredId}' >&2; exit 1; }
-        printf '%s,%s,%s\\n' '${sample}' 'MSFragger' "\$(realpath '${searchId}')" >> qc-search-idxml.csv
         printf '%s,%s\\n' '${sample}' "\$(realpath '${filteredId}')" >> qc-filtered-idxml.csv
         ${featureCommands}
         ${groupCommands}
@@ -64,7 +61,7 @@ def qcSampleCommands(def sample, def searchDir, def validationDir, def dataset,
 }
 
 /** Assemble the QC handoff: acquisition rows per fraction, identification rows per sample. */
-def buildQcInputScript(def records, def rawRecords, def searchDir, def validationDir,
+def buildQcInputScript(def records, def rawRecords, def searchCsv, def validationDir,
                        def libraryDir, def quantDir, def settings) {
     def dataset = settings.dataset_id
     def validation = settings.validate_ProteomicPSM
@@ -93,7 +90,7 @@ def buildQcInputScript(def records, def rawRecords, def searchDir, def validatio
         qcAcquisitionCommands(record, rawByPair[[record[0], record[1]]], validationDir, featureRoute)
     }.join('\n')
     def sampleCommands = records.collect { it[0] }.unique().collect { sample ->
-        qcSampleCommands(sample, searchDir, validationDir, dataset, useProtLoom,
+        qcSampleCommands(sample, validationDir, useProtLoom,
             protloomVersion, openmsVersion, featureRoute)
     }.join('\n')
 
@@ -117,7 +114,7 @@ def buildQcInputScript(def records, def rawRecords, def searchDir, def validatio
     """
         set -euo pipefail
         printf 'sample_name,fraction_id,path,acquisition_path\\n' > qc-mzml.csv
-        printf 'sample_name,search_engine,idXML\\n' > qc-search-idxml.csv
+        cp '${searchCsv}' qc-search-idxml.csv
         printf 'sample_name,idXML\\n' > qc-filtered-idxml.csv
         printf 'sample_name,search_engine,route,fraction_id,path\\n' > qc-psm-features.csv
         ${groupCommands}
@@ -136,7 +133,7 @@ process create_qc_inputs {
     publishDir "${params.final_output_dir}/manifests", mode: 'copy', pattern: 'qc-*.csv'
 
     input:
-        tuple val(records), path(searchDir)
+        tuple val(records), path(searchCsv)
         path validationDir
         path libraryDir
         path quantDir
@@ -149,5 +146,5 @@ process create_qc_inputs {
             path('qc-quantitation-report.tsv'), emit: input
 
     script:
-        buildQcInputScript(records, rawRecords, searchDir, validationDir, libraryDir, quantDir, params)
+        buildQcInputScript(records, rawRecords, searchCsv, validationDir, libraryDir, quantDir, params)
 }

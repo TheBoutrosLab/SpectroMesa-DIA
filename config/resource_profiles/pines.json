@@ -28,6 +28,64 @@
                 "cpus": 1
             }
         },
+        "search_ProteomicMSMS": {
+            "reindex_mzml": {
+                "cpus": 2,
+                "memory": "16 GB"
+            },
+            "create_json_Comet": {
+                "cpus": 1,
+                "memory": "2 GB"
+            },
+            "create_ini_Comet": {
+                "cpus": 1,
+                "memory": "2 GB"
+            },
+            "search_database_Comet": {
+                "cpus": 8,
+                "memory": "64 GB"
+            },
+            "create_json_Sage": {
+                "cpus": 1,
+                "memory": "2 GB"
+            },
+            "create_ini_Sage": {
+                "cpus": 1,
+                "memory": "2 GB"
+            },
+            "search_database_Sage": {
+                "cpus": 8,
+                "memory": "64 GB"
+            },
+            "create_json_MSFragger": {
+                "cpus": 1,
+                "memory": "2 GB"
+            },
+            "create_ini_MSFragger": {
+                "cpus": 1,
+                "memory": "2 GB"
+            },
+            "search_database_MSFragger": {
+                "cpus": 8,
+                "memory": "64 GB"
+            },
+            "fix_msfragger_spectrum_refs": {
+                "cpus": 2,
+                "memory": "16 GB"
+            },
+            "annotate_idXML": {
+                "cpus": 1,
+                "memory": "16 GB"
+            },
+            "merge_idxml": {
+                "cpus": 2,
+                "memory": "16 GB"
+            },
+            "export_mzTab": {
+                "cpus": 1,
+                "memory": "8 GB"
+            }
+        },
         "validate_ProteomicPSM": {
             "index_peptides": {
                 "cpus": 2
@@ -310,7 +368,7 @@
             },
             "extract_MS1_matrix": {
                 "cpus": 1,
-                "memory": "8 GB"
+                "memory": "2 GB"
             },
             "plot_MS1_landscape": {
                 "cpus": 1,
