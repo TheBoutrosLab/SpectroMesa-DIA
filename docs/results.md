@@ -18,7 +18,7 @@ Within it, results are grouped into versioned directories. The `*` in the paths 
 | OpenSWATH reports and matrices | `quantitate-ProteomicDIA-*/<dataset_id>/output/OpenSWATH/` |
 | QC summaries and plots | `qc-ProteomicDIA-*/<dataset_id>/output/` |
 | Validated identifications and protein groups | `validate-ProteomicPSM-*/` |
-| Original search results | `search-ProteomicDIA-*/` |
+| Original search results | `search-ProteomicDIA-*/` or `search-ProteomicMSMS-*/` |
 
 The ProteoVault database is published beside the dashboard. See [Analyze the results with ProteoVaultR](#analyze-the-results-with-proteovaultr).
 

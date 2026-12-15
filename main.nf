@@ -8,6 +8,7 @@ include { create_reconstruction_csv } from './module/create_reconstruction_csv.n
 include { call_reconstruct_msms } from './module/call_reconstruct_msms.nf'
 include { create_search_csv } from './module/create_search_csv.nf'
 include { call_search_dia } from './module/call_search_dia.nf'
+include { call_search_msms } from './module/call_search_msms.nf'
 include { create_validation_csv } from './module/create_validation_csv.nf'
 include { create_protloom_project } from './module/create_protloom_project.nf'
 include { call_validate_psm } from './module/call_validate_psm.nf'
@@ -99,7 +100,11 @@ def readAcquisitionCsv(String inputCsv) {
         if (parsed*.getAt(2).collect { it.toLowerCase().endsWith('.d') }.unique().size() != 1) {
             error 'Input CSV must contain either Bruker .d directories or MS data files, not both'
         }
-        if (!parsed[0][2].toLowerCase().endsWith('.d')) {
+        if (parsed[0][2].toLowerCase().endsWith('.d')) {
+            if (params.search_ProteomicMSMS.search_engines != ['MSFragger']) {
+                error "DIA QC requires search_ProteomicMSMS.search_engines = ['MSFragger']"
+            }
+        } else {
             def suffixFractions = parsed.countBy { [it[0], file(it[2]).baseName] }
                 .values().any { it > 1 }
             def outputNames = parsed.collect { row ->
@@ -127,6 +132,7 @@ workflow {
         ['convert_MSData', params.convert_MSData, params.child_processes_without_memory.convert_MSData ?: []],
         ['reconstruct_ProteomicMSMS', params.reconstruct_ProteomicMSMS, params.child_processes_without_memory.reconstruct_ProteomicMSMS ?: []],
         ['search_ProteomicDIA', params.search_ProteomicDIA, params.child_processes_without_memory.search_ProteomicDIA ?: []],
+        ['search_ProteomicMSMS', params.search_ProteomicMSMS, params.child_processes_without_memory.search_ProteomicMSMS ?: []],
         ['validate_ProteomicPSM', params.validate_ProteomicPSM, params.child_processes_without_memory.validate_ProteomicPSM ?: []],
         ['generate_ProteomicSpectralLibrary', params.generate_ProteomicSpectralLibrary, params.child_processes_without_memory.generate_ProteomicSpectralLibrary ?: []],
         ['quantitate_ProteomicDIA', params.quantitate_ProteomicDIA, params.child_processes_without_memory.quantitate_ProteomicDIA ?: []],
@@ -136,6 +142,7 @@ workflow {
     convertConfig = create_config_json.out.config.filter { name, config, resources -> name == 'convert_MSData' }.map { name, config, resources -> [config, resources] }
     reconstructConfig = create_config_json.out.config.filter { name, config, resources -> name == 'reconstruct_ProteomicMSMS' }.map { name, config, resources -> [config, resources] }
     searchConfig = create_config_json.out.config.filter { name, config, resources -> name == 'search_ProteomicDIA' }.map { name, config, resources -> [config, resources] }
+    searchMsmsConfig = create_config_json.out.config.filter { name, config, resources -> name == 'search_ProteomicMSMS' }.map { name, config, resources -> [config, resources] }
     validateConfig = create_config_json.out.config.filter { name, config, resources -> name == 'validate_ProteomicPSM' }.map { name, config, resources -> [config, resources] }
     libraryConfig = create_config_json.out.config.filter { name, config, resources -> name == 'generate_ProteomicSpectralLibrary' }.map { name, config, resources -> [config, resources] }
     quantConfig = create_config_json.out.config.filter { name, config, resources -> name == 'quantitate_ProteomicDIA' }.map { name, config, resources -> [config, resources] }
@@ -172,16 +179,41 @@ workflow {
             tuple(sample, fraction, mzml.toString(), annotation, '')
         }
     }
-    searchSamples = converted.mix(reconstructed)
+    searchSamples = converted.map { records -> tuple('search-ProteomicDIA', records) }
+        .mix(reconstructed.map { records -> tuple('search-ProteomicMSMS', records) })
     create_search_csv(searchSamples)
-    searchInput = create_search_csv.out.input.combine(searchConfig)
-        .map { csv, records, config, resources -> [csv, records, config, resources] }
-    call_search_dia(searchInput, database, msfragger)
+    searchInputs = create_search_csv.out.input.branch {
+        dda: it[0] == 'search-ProteomicMSMS'
+        dia: true
+    }
+    call_search_dia(searchInputs.dia.map { backend, csv, records -> tuple(csv, records) }
+        .combine(searchConfig), database, msfragger)
+    call_search_msms(searchInputs.dda.map { backend, csv, records -> tuple(csv, records) }
+        .combine(searchMsmsConfig), database, msfragger)
+    ddaSearchResults = call_search_msms.out.result.map { records, directory ->
+        if (!params.search_ProteomicMSMS.reindex_mzml) {
+            return tuple(records, directory)
+        }
+        // The child numbers reindexed mzMLs in the input CSV order within each sample.
+        def indexBySample = [:].withDefault { 0 }
+        def software = "OpenMS-${params.search_ProteomicMSMS.openms_version}"
+        def searched = records.collect { sample, fraction, mzml, annotation, scan ->
+            def index = ++indexBySample[sample]
+            def path = directory.resolve("${sample}/${software}/output/reindex_mzml/${sample}_reindex_${index}.mzML")
+            if (!path.isFile()) {
+                error "Missing reindexed mzML for ${sample} fraction ${fraction}: ${path}"
+            }
+            tuple(sample, fraction, path.toString(), annotation, scan)
+        }
+        tuple(searched, directory)
+    }
+    searchResults = call_search_dia.out.result.mix(ddaSearchResults)
 
-    create_validation_csv(call_search_dia.out.result)
+    create_validation_csv(searchResults)
     validationBase = create_validation_csv.out.input.combine(validateConfig)
     if (params.validate_ProteomicPSM.run_protloom) {
-        create_protloom_project(searchSamples, params.validate_ProteomicPSM.protloom_project_yaml)
+        create_protloom_project(searchResults.map { records, directory -> records },
+            params.validate_ProteomicPSM.protloom_project_yaml)
         validationInput = validationBase.combine(create_protloom_project.out.project)
             .map { records, inputCsv, mzmlCsv, config, resources, projectYaml ->
                 [records, inputCsv, mzmlCsv, config, resources, projectYaml]
@@ -210,7 +242,7 @@ workflow {
     call_quantitate_dia(quantInput)
 
     create_qc_inputs(
-        call_search_dia.out.result,
+        create_validation_csv.out.input.map { records, inputCsv, mzmlCsv -> tuple(records, inputCsv) },
         call_validate_psm.out.result.map { records, dir -> dir },
         call_spectral_library.out.result.map { records, includeFractionId, dir -> dir },
         call_quantitate_dia.out.result,
@@ -227,7 +259,7 @@ workflow {
     vaultName = Channel.value('')
     if (params.run_proteovault && !params.validate_ProteomicPSM.run_protloom) {
         build_proteovault(
-            call_search_dia.out.result.map { records, dir -> dir },
+            searchResults.map { records, dir -> dir },
             call_validate_psm.out.result.map { records, dir -> dir },
             call_spectral_library.out.result.map { records, includeFractionId, dir -> dir },
             call_quantitate_dia.out.result,
@@ -241,7 +273,7 @@ workflow {
     reportStages = call_convert_msdata.out.result.map { records, directory -> directory }
         .mix(
             call_reconstruct_msms.out.result.map { records, directory -> directory },
-            call_search_dia.out.result.map { records, directory -> directory },
+            searchResults.map { records, directory -> directory },
             call_validate_psm.out.result.map { records, directory -> directory },
             call_spectral_library.out.result.map { records, fractionated, directory -> directory }
         )

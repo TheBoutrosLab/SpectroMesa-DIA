@@ -21,7 +21,7 @@ OpenSWATH precursor counts and quantity distributions are reported per sample an
 
 SpectroMesa-DIA supplies all result files and manifests automatically. For Bruker data, the acquisition manifest retains both the reconstructed mzML used for search matching and the original `.d` path used for acquisition QC.
 
-Outputs include QC TSV files and interactive HTML peak maps. The selected pyOpenMS image must support BrukerTimsFile for `.d` input; the default QC image uses pyOpenMS `3.6.0`. Plotly is supplied by the configured MultiQC image. See [Understanding results](../results.md) for output locations.
+Outputs include QC TSV files and interactive HTML peak maps. The default QC image uses pyOpenMS `3.7.0` and streams spectra from original Bruker `.d` directories. Plotly is supplied by the configured MultiQC image. See [Understanding results](../results.md) for output locations.
 
 ## Parameter reference
 
@@ -34,8 +34,14 @@ These defaults record the software environment. When replacing an image, check i
 | Parameter | Type | Default / supplied value | Meaning |
 | --- | --- | --- | --- |
 | `docker_image_plotly` | Text | multiqc/multiqc:v1.35 | Container image used for plotly. Change only when using a compatible replacement image. |
-| `pyopenms_version` | Text | 3.6.0 | Lab pyOpenMS container version |
-| `docker_image_pyopenms` | Text | ghcr.io/theboutroslab/pyopenms:3.6.0 | Container image used for pyopenms. Change only when using a compatible replacement image. |
+| `pyopenms_version` | Text | 3.7.0 | Lab pyOpenMS container version |
+| `docker_image_pyopenms` | Text | ghcr.io/theboutroslab/pyopenms:3.7.0 | Container image used for pyOpenMS. Use an image with streaming Bruker support for `.d` input. |
+
+### MS1 figures
+
+| Parameter | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `max_scans` | Integer | 350 | Maximum MS1 scans sampled per acquisition for the landscape. Use 0 to include every scan. |
 
 ### Automatically supplied settings
 
@@ -58,7 +64,7 @@ These defaults record the software environment. When replacing an image, check i
 
 The [shared parameter reference](../parameters.md#computing-and-temporary-files) describes CPU, memory, work-directory, and container-cache settings. This pipeline declares: `work_dir`, `base_resource_update`, `max_cpus`, `max_memory`, `min_cpus`, `min_memory`, `resource_allocation_profile_tag`, `ucla_cds`.
 
-The tables were checked against the [individual pipeline configuration](https://github.com/TheBoutrosLab/pipeline-qc-ProteomicDIA/tree/fc9afcc1af31c877cd37059786823d4e0c6e6b00/config) and the SpectroMesa-DIA settings that select this workflow.
+The tables were checked against the [individual pipeline configuration](https://github.com/TheBoutrosLab/pipeline-qc-ProteomicDIA/tree/v1.3.4/config) and the SpectroMesa-DIA settings that select this workflow.
 
 ## Related steps
 

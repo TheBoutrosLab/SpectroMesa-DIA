@@ -35,7 +35,7 @@ Use full paths for files and directories in the run configuration so their meani
 
 Check that `decoy_string`, `decoy_position`, `contam_string`, and `contam_position` match your FASTA. The defaults use `DECOY_` and `CONTAMINANT_`, both as prefixes. Change only the values that differ from your database; the input guide uses `CONTAM_`, so that example requires `contam_string = 'CONTAM_'`. The [database preparation guide](inputs.md#match-the-database-markers-in-your-run-configuration) shows a matching MSPtools command and configuration.
 
-For Bruker `.d` input, also set `diatracer_executable` to the diaTracer JAR and `bruker_lib_dir` to the MSFragger `ext/bruker` directory. See [Installation](installation.md#additional-files-for-bruker-diapasef-data) for the required files.
+For Bruker `.d` input, also set `diatracer_executable` to the diaTracer JAR and `bruker_lib_dir` to the MSFragger `ext/bruker` directory. Configure the DDA search of reconstructed spectra under `search_ProteomicMSMS.MSFraggerAdapter`. See [Installation](installation.md#additional-files-for-bruker-diapasef-data) and [DDA search settings](pipelines/search.md#dda-search-for-diatracer-spectra).
 
 Published analysis results are organized under:
 
