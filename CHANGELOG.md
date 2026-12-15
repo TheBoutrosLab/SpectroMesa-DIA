@@ -4,6 +4,8 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-14
+
 ### Added
 
 - Search diaTracer-reconstructed spectra in DDA mode through search-ProteomicMSMS [v1.1.4](https://github.com/TheBoutrosLab/pipeline-search-ProteomicMSMS/releases/tag/v1.1.4) and pass the searched mzML to validation and spectral library generation ([#55](https://github.com/TheBoutrosLab/SpectroMesa-DIA/issues/55)).
@@ -191,6 +193,7 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 [1.0.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/releases/tag/v1.0.0
 [1.1.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.0.0...v1.1.0
 [1.1.1]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.1.0...v1.1.1
+[1.10.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.9.0...v1.10.0
 [1.2.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.1.1...v1.2.0
 [1.3.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.2.0...v1.3.0
 [1.3.1]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.3.0...v1.3.1
@@ -205,4 +208,4 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 [1.7.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.6.4...v1.7.0
 [1.8.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.7.0...v1.8.0
 [1.9.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.8.0...v1.9.0
-[unreleased]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.9.0...HEAD
+[unreleased]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.10.0...HEAD
