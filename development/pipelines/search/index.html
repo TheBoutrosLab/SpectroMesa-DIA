@@ -82,13 +82,15 @@
                   </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="./">search-ProteomicDIA</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">How it works</a>
+    <li class="toctree-l2"><a class="reference internal" href="#how-direct-dia-search-works">How direct DIA search works</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#inputs-and-outputs">Inputs and outputs</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#search-settings">Search settings</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#parameter-reference">Parameter reference</a>
+    <li class="toctree-l2"><a class="reference internal" href="#dda-search-for-diatracer-spectra">DDA search for diaTracer spectra</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#direct-dia-search-parameters">Direct DIA search parameters</a>
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#analysis-settings">Analysis settings</a>
     </li>
@@ -149,10 +151,10 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="database-search">Database search</h1>
-<p><strong>MSFragger-DIA</strong> searches each mzML acquisition against the target-decoy FASTA. It identifies candidate peptide-spectrum matches (PSMs), which are scored and filtered in the <a href="../validation/">validation step</a>.</p>
-<p><img alt="Database search workflow" src="../flowcharts/search.svg" /></p>
-<p><a href="../flowcharts/search.svg">Open the original flowchart at full size</a>.</p>
-<h2 id="how-it-works">How it works</h2>
+<p><strong>MSFragger-DIA</strong> searches direct DIA mzML acquisitions against the target-decoy FASTA. <strong>search-ProteomicMSMS</strong> searches diaTracer-reconstructed spectra with <a href="#dda-search-for-diatracer-spectra">MSFragger in DDA mode</a>. Both routes pass peptide-spectrum matches (PSMs) to the <a href="../validation/">validation step</a>.</p>
+<h2 id="how-direct-dia-search-works">How direct DIA search works</h2>
+<p><img alt="Direct DIA search workflow" src="../flowcharts/search.svg" /></p>
+<p><a href="../flowcharts/search.svg">Open the direct DIA search flowchart at full size</a>.</p>
 <ol>
 <li>Write a native MSFragger parameter file from your search settings.</li>
 <li>Search each acquisition or fraction independently, producing pepXML and PIN results.</li>
@@ -162,7 +164,7 @@
 <p>The search retains candidate matches for statistical validation. A search hit is not yet an accepted identification.</p>
 <h2 id="inputs-and-outputs">Inputs and outputs</h2>
 <p>Inputs are the prepared mzML files, your target-decoy FASTA, and the separately obtained MSFragger JAR. SpectroMesa-DIA supplies all three from earlier steps and the shared configuration.</p>
-<p>Outputs include per-acquisition pepXML and PIN files and one combined idXML per sample. These provide the identification evidence for MSBooster and Percolator.</p>
+<p>Direct DIA search outputs per-acquisition pepXML and PIN files. The diaTracer search outputs per-acquisition pepXML files. Both routes produce one combined idXML per sample for MSBooster and Percolator.</p>
 <div class="admonition important">
 <p class="admonition-title">Sample names define the validation unit</p>
 <p>Fractions with the same <code>sample_name</code> are combined before sample-level FDR estimation. Give technical replicates distinct sample names when you want separate validation and quantitation columns. See <a href="../../inputs/">Preparing inputs</a>.</p>
@@ -170,7 +172,24 @@
 <h2 id="search-settings">Search settings</h2>
 <p>Mass tolerances below are expressed in ppm by default. Review digestion and modifications against your sample preparation; the <a href="../../configuration/#digestion-and-modifications">configuration guide</a> explains the usual choices.</p>
 <p>The tables show SpectroMesa-DIA defaults. One explicit template override is worth checking: <code>use_topN_peaks</code> is <strong>150 in the supplied run template</strong>, while the underlying default is <strong>1000</strong>. A run made from that template therefore uses 150 unless you change it.</p>
-<h2 id="parameter-reference">Parameter reference</h2>
+<h2 id="dda-search-for-diatracer-spectra">DDA search for diaTracer spectra</h2>
+<p>In Bruker diaPASEF data, <a href="../reconstruction/">diaTracer</a> uses ion mobility to distinguish precursors that elute at the same time. It pairs a precursor with fragments that have similar ion mobility and whose signals rise and fall with it over time. Each resulting pseudo-MS/MS spectrum has an assigned precursor m/z and charge, so MSFragger can search it in DDA mode.</p>
+<p>The QC step currently supports only MSFragger. To adjust the search settings, use the <code>MSFraggerAdapter</code> block under <code>search_ProteomicMSMS</code>. The example below sets the precursor mass tolerance. See the <a href="https://github.com/TheBoutrosLab/pipeline-search-ProteomicMSMS/blob/v1.1.4/config/template.config">search configuration template</a> for more options.</p>
+<pre><code class="language-groovy">params {
+    search_ProteomicMSMS {
+        reindex_mzml = true
+        MSFraggerAdapter {
+            tolerance {
+                precursor_mass_tolerance_lower = 20.0
+                precursor_mass_tolerance_upper = 20.0
+            }
+        }
+    }
+}
+</code></pre>
+<p>SpectroMesa-DIA automatically passes your FASTA, decoy marker, MSFragger JAR, and sample list to the search pipeline.</p>
+<p>MSFragger, PSM validation, and EasyPQP all use the same reconstructed mzML files so that scan IDs match across steps. With <code>reindex_mzml = true</code> (the default), all three use the updated scan IDs. DIA-NN quantifies peptides directly from the original Bruker <code>.d</code> files.</p>
+<h2 id="direct-dia-search-parameters">Direct DIA search parameters</h2>
 <p>Use the <code>search_ProteomicDIA</code> block inside <code>params</code> in your run configuration. Names beginning with <code>MSFragger.</code> belong inside its nested <code>MSFragger</code> block. Values below describe this step as used by SpectroMesa-DIA. Settings marked automatically supplied do not need to be repeated.</p>
 <h3 id="analysis-settings">Analysis settings</h3>
 <table>

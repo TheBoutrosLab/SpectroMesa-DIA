@@ -195,7 +195,7 @@ cp /path/to/SpectroMesa-DIA/config/template.config run.config
 </tbody>
 </table>
 <p>Check that <code>decoy_string</code>, <code>decoy_position</code>, <code>contam_string</code>, and <code>contam_position</code> match your FASTA. The defaults use <code>DECOY_</code> and <code>CONTAMINANT_</code>, both as prefixes. Change only the values that differ from your database; the input guide uses <code>CONTAM_</code>, so that example requires <code>contam_string = 'CONTAM_'</code>. The <a href="../inputs/#match-the-database-markers-in-your-run-configuration">database preparation guide</a> shows a matching MSPtools command and configuration.</p>
-<p>For Bruker <code>.d</code> input, also set <code>diatracer_executable</code> to the diaTracer JAR and <code>bruker_lib_dir</code> to the MSFragger <code>ext/bruker</code> directory. See <a href="../installation/#additional-files-for-bruker-diapasef-data">Installation</a> for the required files.</p>
+<p>For Bruker <code>.d</code> input, also set <code>diatracer_executable</code> to the diaTracer JAR and <code>bruker_lib_dir</code> to the MSFragger <code>ext/bruker</code> directory. Configure the DDA search of reconstructed spectra under <code>search_ProteomicMSMS.MSFraggerAdapter</code>. See <a href="../installation/#additional-files-for-bruker-diapasef-data">Installation</a> and <a href="../pipelines/search/#dda-search-for-diatracer-spectra">DDA search settings</a>.</p>
 <p>Published analysis results are organized under:</p>
 <pre><code class="language-text">&lt;output_dir&gt;/SpectroMesa-DIA-&lt;version&gt;/&lt;dataset_id&gt;/main_workflow/
 </code></pre>

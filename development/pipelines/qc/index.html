@@ -98,6 +98,8 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#software-and-containers">Software and containers</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#ms1-figures">MS1 figures</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#automatically-supplied-settings">Automatically supplied settings</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#computing-and-temporary-files">Computing and temporary files</a>
@@ -153,7 +155,7 @@
 <p>OpenSWATH precursor counts and quantity distributions are reported per sample and fraction. Protein-group metrics count each group once per sample. DIA-NN metrics remain sample-level. The QC table records the engine in <code>source_process</code>.</p>
 <h2 id="inputs-and-outputs">Inputs and outputs</h2>
 <p>SpectroMesa-DIA supplies all result files and manifests automatically. For Bruker data, the acquisition manifest retains both the reconstructed mzML used for search matching and the original <code>.d</code> path used for acquisition QC.</p>
-<p>Outputs include QC TSV files and interactive HTML peak maps. The selected pyOpenMS image must support BrukerTimsFile for <code>.d</code> input; the default QC image uses pyOpenMS <code>3.6.0</code>. Plotly is supplied by the configured MultiQC image. See <a href="../../results/">Understanding results</a> for output locations.</p>
+<p>Outputs include QC TSV files and interactive HTML peak maps. The default QC image uses pyOpenMS <code>3.7.0</code> and streams spectra from original Bruker <code>.d</code> directories. Plotly is supplied by the configured MultiQC image. See <a href="../../results/">Understanding results</a> for output locations.</p>
 <h2 id="parameter-reference">Parameter reference</h2>
 <p>Use the <code>qc_ProteomicDIA</code> block inside <code>params</code> in your run configuration. Values below describe this step as used by SpectroMesa-DIA. Settings marked automatically supplied do not need to be repeated.</p>
 <h3 id="software-and-containers">Software and containers</h3>
@@ -177,14 +179,33 @@
 <tr>
 <td><code>pyopenms_version</code></td>
 <td>Text</td>
-<td>3.6.0</td>
+<td>3.7.0</td>
 <td>Lab pyOpenMS container version</td>
 </tr>
 <tr>
 <td><code>docker_image_pyopenms</code></td>
 <td>Text</td>
-<td>ghcr.io/theboutroslab/pyopenms:3.6.0</td>
-<td>Container image used for pyopenms. Change only when using a compatible replacement image.</td>
+<td>ghcr.io/theboutroslab/pyopenms:3.7.0</td>
+<td>Container image used for pyOpenMS. Use an image with streaming Bruker support for <code>.d</code> input.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ms1-figures">MS1 figures</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_scans</code></td>
+<td>Integer</td>
+<td>350</td>
+<td>Maximum MS1 scans sampled per acquisition for the landscape. Use 0 to include every scan.</td>
 </tr>
 </tbody>
 </table>
@@ -275,7 +296,7 @@
 </table>
 <h3 id="computing-and-temporary-files">Computing and temporary files</h3>
 <p>The <a href="../../parameters/#computing-and-temporary-files">shared parameter reference</a> describes CPU, memory, work-directory, and container-cache settings. This pipeline declares: <code>work_dir</code>, <code>base_resource_update</code>, <code>max_cpus</code>, <code>max_memory</code>, <code>min_cpus</code>, <code>min_memory</code>, <code>resource_allocation_profile_tag</code>, <code>ucla_cds</code>.</p>
-<p>The tables were checked against the <a href="https://github.com/TheBoutrosLab/pipeline-qc-ProteomicDIA/tree/fc9afcc1af31c877cd37059786823d4e0c6e6b00/config">individual pipeline configuration</a> and the SpectroMesa-DIA settings that select this workflow.</p>
+<p>The tables were checked against the <a href="https://github.com/TheBoutrosLab/pipeline-qc-ProteomicDIA/tree/v1.3.4/config">individual pipeline configuration</a> and the SpectroMesa-DIA settings that select this workflow.</p>
 <h2 id="related-steps">Related steps</h2>
 <p><a href="../../overview/">Overview</a> · <a href="../../parameters/">Shared parameters</a> · <a href="../../configuration/">Configuring an analysis</a></p>
 <h2 id="references">References</h2>
