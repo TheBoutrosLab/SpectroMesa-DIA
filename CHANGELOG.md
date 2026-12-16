@@ -4,6 +4,8 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-16
+
 ### Changed
 
 - Update validate-ProteomicPSM to [v2.4.5](https://github.com/TheBoutrosLab/pipeline-validate-ProteomicPSM/releases/tag/v2.4.5) to correct MSBooster PIN column order and preserve original MSFragger DIA ranks in protein group exports ([#67](https://github.com/TheBoutrosLab/SpectroMesa-DIA/issues/67)).
@@ -199,6 +201,7 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 [1.1.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.0.0...v1.1.0
 [1.1.1]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.1.0...v1.1.1
 [1.10.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.9.0...v1.10.0
+[1.11.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.10.0...v1.11.0
 [1.2.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.1.1...v1.2.0
 [1.3.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.2.0...v1.3.0
 [1.3.1]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.3.0...v1.3.1
@@ -213,4 +216,4 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 [1.7.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.6.4...v1.7.0
 [1.8.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.7.0...v1.8.0
 [1.9.0]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.8.0...v1.9.0
-[unreleased]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.10.0...HEAD
+[unreleased]: https://github.com/TheBoutrosLab/SpectroMesa-DIA/compare/v1.11.0...HEAD
