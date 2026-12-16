@@ -9,9 +9,10 @@
 ## How it works
 
 1. Match each sample’s validated idXML to its mzML acquisitions. For samples with multiple fractions, OpenMS IDRipper separates the identification records by source acquisition.
-2. Prepare an EasyPQP-compatible idXML using Percolator posterior error probabilities, then extract the corresponding PSM and fragment-peak information.
+2. Prepare an EasyPQP-compatible idXML using posterior error probabilities. For ranked DIA data, match each candidate to the PSM report by acquisition, scan and original MSFragger rank. Check its peptide and charge before extracting peaks.
 3. Build the library using the accepted PSM and peptide reports from validation. These reports determine the accepted evidence and protein labels. When at least 50 precursors match the reference, EasyPQP uses cross-validation to choose how much to smooth the retention-time alignment curve.
-4. For fractionated experiments, build a library for each `fraction_id` across samples, label its rows by fraction, and combine the fraction libraries into one TSV for [quantitation](quantitation.md). OpenSWATH also retains the input fraction ID in single-fraction libraries so its report matches the QC acquisition manifest.
+4. Check that every library peptide appears in the accepted peptide report and has a protein ID. A failed check stops the workflow before DIA-NN or OpenSWATH runs.
+5. For fractionated experiments, build a library for each `fraction_id` across samples, label its rows by fraction, and combine the checked libraries into one TSV for [quantitation](quantitation.md). OpenSWATH also retains the input fraction ID in single-fraction libraries so its report matches the QC acquisition manifest.
 
 ## Inputs and outputs
 
@@ -64,7 +65,7 @@ These defaults record the software environment. When replacing an image, check i
 
 The [shared parameter reference](../parameters.md#computing-and-temporary-files) describes CPU, memory, work-directory, and container-cache settings. This pipeline declares: `work_dir`, `apptainer_library`, `apptainer_cache`, `base_resource_update`, `resource_allocation_profile_tag`, `max_cpus`, `max_memory`, `min_cpus`, `min_memory`.
 
-The tables were checked against the [individual pipeline configuration](https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/tree/v1.2.1/config) and the SpectroMesa-DIA settings that select this workflow.
+The tables were checked against the [individual pipeline configuration](https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/tree/v1.2.2/config) and the SpectroMesa-DIA settings that select this workflow.
 
 ## Related steps
 

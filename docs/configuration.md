@@ -193,6 +193,8 @@ params.additional_resource_profile_dir = '/path/to/resource_profiles'
 
 Place these assignments before `methods.setup()`, then select your container profile when launching. Keep all entries in the copied JSON file, including the memory setting for `search_database_MSFragger`; edit their values to fit the resources available to you.
 
+For generate-ProteomicSpectralLibrary 1.2.2, add `split_idXML_by_rank` and `validate_EasyPQP_library` under `children.generate_ProteomicSpectralLibrary` in existing custom profiles. Both bundled profiles request 1 CPU and 4 GB per task for each process.
+
 When upgrading a custom profile from quantitate-ProteomicDIA 1.x, copy the new process entries from the bundled profile’s `children.quantitate_ProteomicDIA` section. For QC, rename `summarize_DIANN_report` to `summarize_quantitation_report`. The profile validator checks the complete process list for either quantitation method.
 
 ## A complete example
