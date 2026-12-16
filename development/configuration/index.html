@@ -443,6 +443,7 @@ GTFIIDPAAVIR    2   86.7152
 params.additional_resource_profile_dir = '/path/to/resource_profiles'
 </code></pre>
 <p>Place these assignments before <code>methods.setup()</code>, then select your container profile when launching. Keep all entries in the copied JSON file, including the memory setting for <code>search_database_MSFragger</code>; edit their values to fit the resources available to you.</p>
+<p>For generate-ProteomicSpectralLibrary 1.2.2, add <code>split_idXML_by_rank</code> and <code>validate_EasyPQP_library</code> under <code>children.generate_ProteomicSpectralLibrary</code> in existing custom profiles. Both bundled profiles request 1 CPU and 4 GB per task for each process.</p>
 <p>When upgrading a custom profile from quantitate-ProteomicDIA 1.x, copy the new process entries from the bundled profile’s <code>children.quantitate_ProteomicDIA</code> section. For QC, rename <code>summarize_DIANN_report</code> to <code>summarize_quantitation_report</code>. The profile validator checks the complete process list for either quantitation method.</p>
 <h2 id="a-complete-example">A complete example</h2>
 <p>This example configures an unfractionated human DIA cohort with ProteinProphet and the database prepared in <a href="../inputs/">Preparing inputs</a>. Replace the paths with your own and review the search settings for your preparation and instrument. Save the file as <code>run.config</code> and select the runtime and resource profiles when launching.</p>
