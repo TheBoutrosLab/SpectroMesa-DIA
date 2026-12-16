@@ -4,6 +4,11 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 
 ## [Unreleased]
 
+### Changed
+
+- Update validate-ProteomicPSM to [v2.4.5](https://github.com/TheBoutrosLab/pipeline-validate-ProteomicPSM/releases/tag/v2.4.5) to correct MSBooster PIN column order and preserve original MSFragger DIA ranks in protein group exports ([#67](https://github.com/TheBoutrosLab/SpectroMesa-DIA/issues/67)).
+- Update generate-ProteomicSpectralLibrary to [v1.2.2](https://github.com/TheBoutrosLab/pipeline-generate-ProteomicSpectralLibrary/releases/tag/v1.2.2) to extract peaks only for accepted DIA ranks and check peptide sequences and protein IDs before quantitation ([#68](https://github.com/TheBoutrosLab/SpectroMesa-DIA/issues/68)).
+
 ## [1.10.0] - 2026-12-14
 
 ### Added

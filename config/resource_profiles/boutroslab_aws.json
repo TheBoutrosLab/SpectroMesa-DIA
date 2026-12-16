@@ -230,9 +230,17 @@
                 "cpus": 1,
                 "memory": "4 GB"
             },
+            "split_idXML_by_rank": {
+                "cpus": 1,
+                "memory": "4 GB"
+            },
             "library_EasyPQP": {
                 "cpus": 4,
                 "memory": "32 GB"
+            },
+            "validate_EasyPQP_library": {
+                "cpus": 1,
+                "memory": "4 GB"
             },
             "combine_FractionSpectralLibrary": {
                 "cpus": 1,
