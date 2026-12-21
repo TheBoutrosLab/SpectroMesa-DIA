@@ -9,7 +9,17 @@ jobs:
     runs-on: ubuntu-latest
     name: A job to add a release asset with submodules
     steps:
+      # Read access to the submodule repositories and write access to this
+      # repository's release
+      - id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.BL_RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.BL_RELEASE_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          permission-contents: write
+
       - id: release-asset
         uses: theboutroslab/tool-Nextflow-action/add-source-with-submodules@v1
         with:
-          my-token: ${{ secrets.BL_SBP_REPO_READ_TOKEN_YP }}
+          my-token: ${{ steps.app-token.outputs.token }}
