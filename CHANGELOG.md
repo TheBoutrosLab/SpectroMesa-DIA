@@ -7,6 +7,7 @@ All notable changes to SpectroMesa-DIA are documented here. The format follows [
 ### Changed
 
 - Authenticate docs and release workflows with a GitHub App instead of a personal access token
+- Update release action to use GitHub App
 
 ## [1.11.0] - 2026-12-16
 
